@@ -24,7 +24,7 @@
     header.main-header p { font-size: 0.8rem; opacity: 0.9; }
     
     .nav-tabs { display: flex; gap: 4px; margin-bottom: 15px; flex-wrap: wrap; }
-    .tab-btn { flex: 1 1 15%; padding: 10px 2px; border: none; border-radius: 8px; font-weight: bold; font-size: 0.75rem; cursor: pointer; background: #e2e8f0; color: #475569; transition: 0.2s; text-align: center; }
+    .tab-btn { flex: 1 1 20%; padding: 10px 2px; border: none; border-radius: 8px; font-weight: bold; font-size: 0.75rem; cursor: pointer; background: #e2e8f0; color: #475569; transition: 0.2s; text-align: center; }
     .tab-btn.active { background: var(--highlight); color: #ffffff; box-shadow: 0 2px 6px rgba(37,99,235,0.3); }
 
     .tab-content { display: none; }
@@ -84,6 +84,18 @@
     .result-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 14px; margin-top: 15px; }
     .result-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #cbd5e1; font-size: 0.88rem; }
     .result-row span.val { font-weight: bold; color: var(--primary); }
+
+    /* ESTILOS DA FERRAMENTA DE ETIQUETAS DE QUADRO */
+    .grid-etiquetas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 15px; background: #222; padding: 12px; border-radius: 8px; justify-content: flex-start; }
+    .tag-disjuntor { background: #fff; border-radius: 4px; text-align: center; padding: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.3); position: relative; border-top: 5px solid #2563eb; display: flex; flex-direction: column; justify-content: space-between; min-height: 80px; }
+    .tag-disjuntor.mono { width: 48px; }
+    .tag-disjuntor.bi { width: 100px; border-top-color: #d97706; }
+    .tag-disjuntor.tri { width: 152px; border-top-color: #dc2626; }
+    .tag-num { font-size: 0.65rem; font-weight: bold; background: #eee; border-radius: 3px; padding: 1px 3px; }
+    .tag-icon { font-size: 1.1rem; margin: 2px 0; }
+    .tag-nome { font-size: 0.65rem; font-weight: bold; color: #111; line-height: 1.1; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .tag-amp { font-size: 0.6rem; color: #555; margin-top: 2px; font-weight: 600; }
+    .tag-del { position: absolute; top: -6px; right: -6px; background: #e74c3c; color: #fff; border: none; border-radius: 50%; width: 16px; height: 16px; font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 
     /* LAYOUT EXCLUSIVO PARA O PDF / IMPRESSÃO */
     .print-only { display: none; }
@@ -173,6 +185,31 @@
         font-size: 0.78rem;
         color: #64748b;
       }
+
+      /* PRINT ETIQUETAS */
+      .print-tags-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-bottom: 20px;
+        padding: 10px;
+        border: 1px dashed #666;
+      }
+      .print-tag-item {
+        border: 1px solid #000;
+        border-top: 4px solid #000;
+        text-align: center;
+        padding: 3px;
+        min-height: 65px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-tag-item.mono { width: 45px; }
+      .print-tag-item.bi { width: 95px; }
+      .print-tag-item.tri { width: 145px; }
     }
   </style>
 </head>
@@ -193,6 +230,7 @@
 
   <div class="nav-tabs">
     <button class="tab-btn active" onclick="trocarAba('orcamentoTab', this)">📝 Orçamento</button>
+    <button class="tab-btn" onclick="trocarAba('etiquetasTab', this)">🏷️ Etiquetas Quadros</button>
     <button class="tab-btn" onclick="trocarAba('visitasTab', this)">📅 Visitas</button>
     <button class="tab-btn" onclick="trocarAba('arTab', this)">❄️ Ar Condicionado</button>
   </div>
@@ -388,6 +426,66 @@
     </div>
   </div>
 
+  <!-- ABA ETIQUETAS DE QUADRO (NOVA FUNCIONALIDADE) -->
+  <div id="etiquetasTab" class="tab-content">
+    <div class="card">
+      <h2>⚡ Criador de Etiquetas de Quadro (QDC)</h2>
+      <p style="font-size:0.8rem; color:#666; margin-bottom:12px;">Cadastre os disjuntores do quadro para gerar as etiquetas dos módulos e a lista de identificação da tampa.</p>
+      
+      <div class="field-row">
+        <div class="field">
+          <label>Nº do Circuito:</label>
+          <input type="text" id="eqNum" placeholder="Ex: C1 ou 01">
+        </div>
+        <div class="field">
+          <label>Tipo / Pólos:</label>
+          <select id="eqPoles">
+            <option value="mono">1 Pólo (Mono)</option>
+            <option value="bi">2 Pólos (Bipolar)</option>
+            <option value="tri">3 Pólos (Tripolar)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Ícone / Tipo:</label>
+          <select id="eqIcon">
+            <option value="⚡|#2563eb">⚡ Disjuntor Geral / DR</option>
+            <option value="💡|#0284c7">💡 Iluminação</option>
+            <option value="🔌|#16a34a">🔌 Tomadas (TUG)</option>
+            <option value="🚿|#dc2626">🚿 Chuveiro / Hidro</option>
+            <option value="❄️|#0891b2">❄️ Ar-Condicionado</option>
+            <option value="🍳|#d97706">🍳 Cooktop / Forno</option>
+            <option value="🧼|#7c3aed">🧼 Lavanderia / Máquina</option>
+            <option value="🛡️|#475569">🛡️ DPS (Protetor)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Amperagem (A):</label>
+          <input type="text" id="eqAmp" placeholder="Ex: 20A ou 32A">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Descrição do Circuito / Cômodo:</label>
+        <input type="text" id="eqNome" placeholder="Ex: Tomadas Cozinha / Iluminação Salas">
+      </div>
+
+      <button type="button" class="btn-add" onclick="adicionarCircuito()">+ Adicionar Disjuntor ao Quadro</button>
+    </div>
+
+    <div class="card">
+      <h2>🎛️ Vista Frontal dos Disjuntores</h2>
+      <p style="font-size:0.75rem; color:#666;">Prévia visual de como as etiquetas ficarão coladas nos módulos:</p>
+      <div class="grid-etiquetas" id="containerEtiquetas">
+        <!-- Gerado via JS -->
+      </div>
+
+      <button type="button" class="btn-pdf" style="margin-top:15px; width: 100%;" onclick="imprimirEtiquetasPDF()">🖨️ Imprimir Etiquetas e Tabela do Quadro</button>
+    </div>
+  </div>
+
   <!-- ABA VISITAS -->
   <div id="visitasTab" class="tab-content">
     <div class="card">
@@ -524,51 +622,75 @@
 
   <!-- ESTRUTURA PARA IMPRESSÃO EM PDF -->
   <div class="print-only">
-    <div class="pdf-header">
-      <div class="pdf-info">
-        <p><strong>Cliente:</strong> <span id="pdfCliente">Não informado</span></p>
-        <p><strong>Contato:</strong> <span id="pdfContato">Não informado</span></p>
-        <p><strong>Data da Proposta:</strong> <span id="pdfData">--/--/----</span></p>
+    <!-- MODO 1: ORÇAMENTO -->
+    <div id="printOrcamentoArea">
+      <div class="pdf-header">
+        <div class="pdf-info">
+          <p><strong>Cliente:</strong> <span id="pdfCliente">Não informado</span></p>
+          <p><strong>Contato:</strong> <span id="pdfContato">Não informado</span></p>
+          <p><strong>Data da Proposta:</strong> <span id="pdfData">--/--/----</span></p>
+        </div>
+        <div class="pdf-brand">
+          <svg viewBox="0 0 400 350" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="350" rx="20" fill="#1e1e1e"/>
+            <circle cx="200" cy="120" r="70" fill="none" stroke="#eab308" stroke-width="18"/>
+            <path d="M200 70 L200 125" stroke="#eab308" stroke-width="18" stroke-linecap="round"/>
+            <text x="200" y="245" font-family="'Segoe UI', Arial, sans-serif" font-weight="900" font-size="62" fill="#808080" text-anchor="middle">ER<tspan fill="#eab308">TEC</tspan></text>
+            <text x="200" y="295" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="28" fill="#ffffff" text-anchor="middle">Soluções Elétricas</text>
+          </svg>
+          <h2>ERTEC SOLUÇÕES ELÉTRICAS</h2>
+          <p>Erick Hergesel Serviços de Elétrica & Climatização</p>
+        </div>
       </div>
-      <div class="pdf-brand">
-        <svg viewBox="0 0 400 350" xmlns="http://www.w3.org/2000/svg">
-          <rect width="400" height="350" rx="20" fill="#1e1e1e"/>
-          <circle cx="200" cy="120" r="70" fill="none" stroke="#eab308" stroke-width="18"/>
-          <path d="M200 70 L200 125" stroke="#eab308" stroke-width="18" stroke-linecap="round"/>
-          <text x="200" y="245" font-family="'Segoe UI', Arial, sans-serif" font-weight="900" font-size="62" fill="#808080" text-anchor="middle">ER<tspan fill="#eab308">TEC</tspan></text>
-          <text x="200" y="295" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="28" fill="#ffffff" text-anchor="middle">Soluções Elétricas</text>
-        </svg>
-        <h2>ERTEC SOLUÇÕES ELÉTRICAS</h2>
-        <p>Erick Hergesel Serviços de Elétrica & Climatização</p>
+
+      <div class="pdf-title">PROPOSTA DE ORÇAMENTO TÉCNICO</div>
+
+      <table class="pdf-table">
+        <thead>
+          <tr>
+            <th>DESCRIÇÃO DOS SERVIÇOS / MATERIAIS</th>
+            <th class="col-center">QTD</th>
+            <th class="col-right">UNITÁRIO</th>
+            <th class="col-right">SUBTOTAL</th>
+          </tr>
+        </thead>
+        <tbody id="pdfTabelaCorpo">
+        </tbody>
+      </table>
+
+      <div class="pdf-terms">
+        <h4>Termos e Condições:</h4>
+        <ul>
+          <li>Este orçamento tem validade de 15 dias a contar da data de emissão.</li>
+          <li>Os serviços executados possuem garantia de 90 dias conforme o CDC.</li>
+          <li>Alterações no escopo do projeto original estarão sujeitas a reajuste de valores.</li>
+        </ul>
+      </div>
+
+      <div class="pdf-total">
+        TOTAL DO ORÇAMENTO: <span id="pdfTotalValor">R$ 0,00</span>
       </div>
     </div>
 
-    <div class="pdf-title">PROPOSTA DE ORÇAMENTO TÉCNICO</div>
+    <!-- MODO 2: IMPRESSÃO DE ETIQUETAS DO QUADRO -->
+    <div id="printEtiquetasArea" style="display:none;">
+      <div class="pdf-title">ETIQUETAS DE IDENTIFICAÇÃO DO QUADRO (QDC)</div>
+      <p style="font-size:0.8rem; margin-bottom: 10px;">Recorte nas linhas indicadas e cole sobre a frente dos disjuntores:</p>
+      
+      <div class="print-tags-container" id="pdfEtiquetasCorpo"></div>
 
-    <table class="pdf-table">
-      <thead>
-        <tr>
-          <th>DESCRIÇÃO DOS SERVIÇOS / MATERIAIS</th>
-          <th class="col-center">QTD</th>
-          <th class="col-right">UNITÁRIO</th>
-          <th class="col-right">SUBTOTAL</th>
-        </tr>
-      </thead>
-      <tbody id="pdfTabelaCorpo">
-      </tbody>
-    </table>
-
-    <div class="pdf-terms">
-      <h4>Termos e Condições:</h4>
-      <ul>
-        <li>Este orçamento tem validade de 15 dias a contar da data de emissão.</li>
-        <li>Os serviços executados possuem garantia de 90 dias conforme o CDC.</li>
-        <li>Alterações no escopo do projeto original estarão sujeitas a reajuste de valores.</li>
-      </ul>
-    </div>
-
-    <div class="pdf-total">
-      TOTAL DO ORÇAMENTO: <span id="pdfTotalValor">R$ 0,00</span>
+      <div class="pdf-title" style="margin-top:20px;">TABELA IDENTIFICADORA DA TAMPA DO QUADRO</div>
+      <table class="pdf-table">
+        <thead>
+          <tr>
+            <th class="col-center">CIRC.</th>
+            <th>DESCRIÇÃO DO CIRCUITO / CÔMODO</th>
+            <th class="col-center">PÓLOS</th>
+            <th class="col-center">AMP.</th>
+          </tr>
+        </thead>
+        <tbody id="pdfTabelaQuadrosCorpo"></tbody>
+      </table>
     </div>
 
     <div class="pdf-footer">
@@ -581,6 +703,7 @@
     let itensOrcamento = [];
     let tipoDesconto = 'RS';
     let visitasAgendadas = [];
+    let circuitosQuadro = [];
 
     function trocarAba(abaId, btn) {
       document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
@@ -652,7 +775,6 @@
         subtotal: preco * qtd
       });
 
-      // Limpar campos
       select.value = '';
       document.getElementById('servicoQtd').value = '1';
       document.getElementById('campoCustomBox').style.display = 'none';
@@ -735,6 +857,102 @@
       document.getElementById('resumoFormaPagamento').innerText = forma;
     }
 
+    /* LÓGICA DAS ETIQUETAS DO QUADRO DE DISJUNTORES */
+    function adicionarCircuito() {
+      const num = document.getElementById('eqNum').value.trim() || (circuitosQuadro.length + 1).toString();
+      const poles = document.getElementById('eqPoles').value;
+      const iconVal = document.getElementById('eqIcon').value.split('|');
+      const icon = iconVal[0];
+      const cor = iconVal[1];
+      const amp = document.getElementById('eqAmp').value.trim() || '20A';
+      const nome = document.getElementById('eqNome').value.trim() || 'Circuito';
+
+      circuitosQuadro.push({
+        id: Date.now(),
+        num, poles, icon, cor, amp, nome
+      });
+
+      document.getElementById('eqNum').value = '';
+      document.getElementById('eqNome').value = '';
+
+      renderizarEtiquetas();
+    }
+
+    function removerCircuito(id) {
+      circuitosQuadro = circuitosQuadro.filter(c => c.id !== id);
+      renderizarEtiquetas();
+    }
+
+    function renderizarEtiquetas() {
+      const box = document.getElementById('containerEtiquetas');
+      box.innerHTML = '';
+
+      if (circuitosQuadro.length === 0) {
+        box.innerHTML = '<p style="color:#aaa; font-size:0.8rem; width:100%; text-align:center;">Nenhum circuito cadastrado ainda.</p>';
+        return;
+      }
+
+      circuitosQuadro.forEach(c => {
+        const div = document.createElement('div');
+        div.className = `tag-disjuntor ${c.poles}`;
+        div.style.borderTopColor = c.cor;
+        div.innerHTML = `
+          <button class="tag-del" onclick="removerCircuito(${c.id})">✕</button>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="tag-num">${c.num}</span>
+            <span class="tag-amp">${c.amp}</span>
+          </div>
+          <div class="tag-icon">${c.icon}</div>
+          <div class="tag-nome">${c.nome}</div>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function imprimirEtiquetasPDF() {
+      if (circuitosQuadro.length === 0) {
+        alert('Adicione ao menos um circuito para imprimir.');
+        return;
+      }
+
+      document.getElementById('printOrcamentoArea').style.display = 'none';
+      document.getElementById('printEtiquetasArea').style.display = 'block';
+
+      const pdfEtiquetasCorpo = document.getElementById('pdfEtiquetasCorpo');
+      pdfEtiquetasCorpo.innerHTML = '';
+
+      const pdfTabelaQuadrosCorpo = document.getElementById('pdfTabelaQuadrosCorpo');
+      pdfTabelaQuadrosCorpo.innerHTML = '';
+
+      circuitosQuadro.forEach(c => {
+        // Etiquetas
+        const tag = document.createElement('div');
+        tag.className = `print-tag-item ${c.poles}`;
+        tag.style.borderTopColor = c.cor;
+        tag.innerHTML = `
+          <div style="display:flex; justify-content:space-between; font-size:0.6rem; font-weight:bold;">
+            <span>${c.num}</span>
+            <span>${c.amp}</span>
+          </div>
+          <div style="font-size:1rem; margin:2px 0;">${c.icon}</div>
+          <div style="font-size:0.6rem; font-weight:bold; line-height:1;">${c.nome}</div>
+        `;
+        pdfEtiquetasCorpo.appendChild(tag);
+
+        // Linha da tabela da tampa
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="col-center"><strong>${c.num}</strong></td>
+          <td>${c.icon} ${c.nome}</td>
+          <td class="col-center">${c.poles.toUpperCase()}</td>
+          <td class="col-center">${c.amp}</td>
+        `;
+        pdfTabelaQuadrosCorpo.appendChild(tr);
+      });
+
+      window.print();
+    }
+
     /* ABA VISITAS */
     function salvarVisita() {
       const cliente = document.getElementById('vCliente').value.trim();
@@ -755,7 +973,6 @@
         cliente, tel, data, hora, endereco, tipo, obs
       });
 
-      // Limpa formulário
       document.getElementById('vCliente').value = '';
       document.getElementById('vTel').value = '';
       document.getElementById('vData').value = '';
@@ -818,8 +1035,11 @@
       document.getElementById('resArBtuRecomendado').innerText = recomendado;
     }
 
-    /* IMPRESSÃO / PDF */
+    /* IMPRESSÃO DO ORÇAMENTO */
     function imprimirPDF() {
+      document.getElementById('printOrcamentoArea').style.display = 'block';
+      document.getElementById('printEtiquetasArea').style.display = 'none';
+
       const cliente = document.getElementById('clienteNome').value || 'Não informado';
       const contato = document.getElementById('clienteTel').value || 'Não informado';
       const hoje = new Date().toLocaleDateString('pt-BR');
@@ -899,8 +1119,9 @@
       window.open(url, '_blank');
     }
 
-    // Inicializações
+    // Inicialização
     calcularBTUs();
+    renderizarEtiquetas();
   </script>
 </body>
 </html>
