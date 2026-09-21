@@ -52,7 +52,7 @@
     .item-info { display: flex; flex-direction: column; }
     .item-title { font-weight: 600; color: #222; font-size: 0.88rem; }
     .item-sub { font-size: 0.78rem; color: #666; }
-    .remove-btn { color: #e74c3c; font-weight: bold; text-decoration: none; padding: 4px 8px; font-size: 1.1rem; cursor: pointer; }
+    .remove-btn { color: #e74c3c; font-weight: bold; text-decoration: none; padding: 4px 8px; font-size: 1.1rem; cursor: pointer; border: none; background: transparent; }
     
     .total-box { background: var(--accent); color: #fff; border-radius: 10px; padding: 15px; text-align: center; margin-top: 15px; }
     .total-box span { font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; }
@@ -572,44 +572,46 @@
     </div>
 
     <div class="pdf-footer">
-      <strong>ERTEC SOLUÇÕES ELÉTRICAS - Compromisso, Segurança e Qualidade</strong><br>
-      Responsável Técnico: Erick Hergesel
+      <strong>ERTEC SOLUÇÕES ELÉTRICAS</strong> - Soluções em Elétrica, Climatização e Automação
     </div>
   </div>
 
+  <!-- LÓGICA EM JAVASCRIPT -->
   <script>
     let itensOrcamento = [];
-    let visitas = [];
-    let tipoDescontoAtual = 'RS';
+    let tipoDesconto = 'RS';
+    let visitasAgendadas = [];
 
-    function trocarAba(tabId, btn) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.nav-tabs .tab-btn').forEach(el => el.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
+    function trocarAba(abaId, btn) {
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.nav-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(abaId).classList.add('active');
       btn.classList.add('active');
     }
 
     function trocarSubAr(subId, btn) {
-      document.querySelectorAll('.sub-ar-content').forEach(el => el.style.display = 'none');
-      document.querySelectorAll('.sub-tabs .sub-btn').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.sub-ar-content').forEach(sub => sub.style.display = 'none');
+      document.querySelectorAll('.sub-tabs .sub-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(subId).style.display = 'block';
       btn.classList.add('active');
     }
 
     function filtrarServicos() {
-      let input = document.getElementById('buscaServico').value.toLowerCase();
-      let select = document.getElementById('servicoSelect');
-      let options = select.getElementsByTagName('option');
-      for (let i = 0; i < options.length; i++) {
-        let txt = options[i].text.toLowerCase();
-        options[i].style.display = txt.includes(input) ? "" : "none";
+      const filtro = document.getElementById('buscaServico').value.toLowerCase();
+      const select = document.getElementById('servicoSelect');
+      const options = select.getElementsByTagName('option');
+
+      for (let opt of options) {
+        if (!opt.value) continue;
+        const texto = opt.textContent.toLowerCase();
+        opt.style.display = texto.includes(filtro) ? '' : 'none';
       }
     }
 
     function verificarItemCustomizado() {
-      let select = document.getElementById('servicoSelect');
-      let customBox = document.getElementById('campoCustomBox');
-      if (select.value.startsWith('CUSTOM')) {
+      const select = document.getElementById('servicoSelect');
+      const customBox = document.getElementById('campoCustomBox');
+      if (select.value.startsWith('CUSTOM_')) {
         customBox.style.display = 'block';
       } else {
         customBox.style.display = 'none';
@@ -618,292 +620,287 @@
 
     function adicionarItem() {
       const select = document.getElementById('servicoSelect');
-      const val = select.value;
+      const valSelect = select.value;
       const qtd = parseFloat(document.getElementById('servicoQtd').value) || 1;
 
-      if (!val) {
-        alert('Por favor, selecione um serviço na lista!');
+      if (!valSelect) {
+        alert('Por favor, selecione um serviço!');
         return;
       }
 
       let nome = '';
-      let precoUnitario = 0;
+      let preco = 0;
 
-      if (val.startsWith('CUSTOM')) {
+      if (valSelect.startsWith('CUSTOM_')) {
         nome = document.getElementById('customNome').value.trim();
-        precoUnitario = parseFloat(document.getElementById('customValor').value) || 0;
+        preco = parseFloat(document.getElementById('customValor').value) || 0;
         if (!nome) {
-          alert('Por favor, informe a descrição do item personalizado.');
+          alert('Por favor, digite a descrição do item extra.');
           return;
         }
       } else {
-        const partes = val.split('|');
+        const partes = valSelect.split('|');
         nome = partes[0];
-        precoUnitario = parseFloat(partes[1]);
+        preco = parseFloat(partes[1]);
       }
-
-      const totalItem = precoUnitario * qtd;
 
       itensOrcamento.push({
         id: Date.now(),
         nome: nome,
         qtd: qtd,
-        unitario: precoUnitario,
-        total: totalItem
+        precoUnit: preco,
+        subtotal: preco * qtd
       });
 
+      // Limpar campos
       select.value = '';
       document.getElementById('servicoQtd').value = '1';
+      document.getElementById('campoCustomBox').style.display = 'none';
       document.getElementById('customNome').value = '';
       document.getElementById('customValor').value = '0.00';
-      document.getElementById('campoCustomBox').style.display = 'none';
 
-      renderizarItens();
+      atualizarListaItens();
       calcularTotal();
     }
 
     function removerItem(id) {
       itensOrcamento = itensOrcamento.filter(item => item.id !== id);
-      renderizarItens();
+      atualizarListaItens();
       calcularTotal();
     }
 
-    function renderizarItens() {
-      const lista = document.getElementById('listaItens');
-      lista.innerHTML = '';
+    function atualizarListaItens() {
+      const ul = document.getElementById('listaItens');
+      ul.innerHTML = '';
 
       itensOrcamento.forEach(item => {
         const li = document.createElement('li');
         li.innerHTML = `
           <div class="item-info">
             <span class="item-title">${item.nome}</span>
-            <span class="item-sub">${item.qtd}x R$ ${item.unitario.toFixed(2)} = <strong>R$ ${item.total.toFixed(2)}</strong></span>
+            <span class="item-sub">${item.qtd}x R$ ${item.precoUnit.toFixed(2)} = <strong>R$ ${item.subtotal.toFixed(2)}</strong></span>
           </div>
-          <span class="remove-btn" onclick="removerItem(${item.id})">✕</span>
+          <button class="remove-btn" onclick="removerItem(${item.id})">✕</button>
         `;
-        lista.appendChild(li);
+        ul.appendChild(li);
       });
     }
 
     function selecionarTipoDesconto(tipo) {
-      tipoDescontoAtual = tipo;
+      tipoDesconto = tipo;
       document.getElementById('btnDescRs').classList.toggle('active', tipo === 'RS');
       document.getElementById('btnDescPct').classList.toggle('active', tipo === 'PCT');
       calcularTotal();
     }
 
     function definirEntrada(modo) {
-      let subtotal = itensOrcamento.reduce((acc, item) => acc + item.total, 0);
-      let taxa = parseFloat(document.getElementById('taxaExtra').value) || 0;
-      let totalBruto = subtotal + taxa;
+      const subtotal = calcularSubtotalItens();
+      const taxa = parseFloat(document.getElementById('taxaExtra').value) || 0;
+      const base = subtotal + taxa;
 
-      if (modo === 'zero') {
-        document.getElementById('entradaValor').value = 0;
-      } else if (modo === '30%') {
-        document.getElementById('entradaValor').value = (totalBruto * 0.30).toFixed(2);
-      } else if (modo === 'metade') {
-        document.getElementById('entradaValor').value = (totalBruto * 0.50).toFixed(2);
-      } else if (modo === 'total') {
-        document.getElementById('entradaValor').value = totalBruto.toFixed(2);
-      }
+      let entrada = 0;
+      if (modo === '30%') entrada = base * 0.3;
+      else if (modo === 'metade') entrada = base * 0.5;
+      else if (modo === 'total') entrada = base;
+
+      document.getElementById('entradaValor').value = entrada.toFixed(2);
       calcularTotal();
     }
 
-    function atualizarFormaPagamento() {
-      const select = document.getElementById('formaPagamento');
-      document.getElementById('resumoFormaPagamento').innerText = select.value;
+    function calcularSubtotalItens() {
+      return itensOrcamento.reduce((acc, item) => acc + item.subtotal, 0);
     }
 
     function calcularTotal() {
-      let subtotal = itensOrcamento.reduce((acc, item) => acc + item.total, 0);
-      let taxa = parseFloat(document.getElementById('taxaExtra').value) || 0;
-      let totalBruto = subtotal + taxa;
+      const subtotal = calcularSubtotalItens();
+      const taxa = parseFloat(document.getElementById('taxaExtra').value) || 0;
+      const descInput = parseFloat(document.getElementById('descontoValor').value) || 0;
 
-      let descontoInput = parseFloat(document.getElementById('descontoValor').value) || 0;
       let valorDesconto = 0;
-
-      if (tipoDescontoAtual === 'PCT') {
-        valorDesconto = totalBruto * (descontoInput / 100);
+      if (tipoDesconto === 'RS') {
+        valorDesconto = descInput;
       } else {
-        valorDesconto = descontoInput;
+        valorDesconto = (subtotal + taxa) * (descInput / 100);
       }
 
-      let totalComDesconto = Math.max(0, totalBruto - valorDesconto);
-      
-      document.getElementById('valorTotal').innerText = `R$ ${totalComDesconto.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      let total = (subtotal + taxa) - valorDesconto;
+      if (total < 0) total = 0;
+
+      document.getElementById('valorTotal').innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+      return total;
     }
 
-    function imprimirPDF() {
-      const cliente = document.getElementById('clienteNome').value.trim() || 'Não informado';
-      const contato = document.getElementById('clienteTel').value.trim() || 'Não informado';
-      const hoje = new Date().toLocaleDateString('pt-BR');
-
-      document.getElementById('pdfCliente').innerText = cliente;
-      document.getElementById('pdfContato').innerText = contato;
-      document.getElementById('pdfData').innerText = hoje;
-
-      const corpoTabela = document.getElementById('pdfTabelaCorpo');
-      corpoTabela.innerHTML = '';
-
-      let subtotal = 0;
-
-      if (itensOrcamento.length === 0) {
-        corpoTabela.innerHTML = `<tr><td colspan="4" style="text-align:center;">Nenhum item adicionado ao orçamento.</td></tr>`;
-      } else {
-        itensOrcamento.forEach(item => {
-          subtotal += item.total;
-          const tr = document.createElement('tr');
-          tr.innerHTML = `
-            <td>${item.nome}</td>
-            <td class="col-center">${item.qtd}</td>
-            <td class="col-right">R$ ${item.unitario.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</td>
-            <td class="col-right">R$ ${item.total.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</td>
-          `;
-          corpoTabela.appendChild(tr);
-        });
-
-        const taxa = parseFloat(document.getElementById('taxaExtra').value) || 0;
-        if (taxa > 0) {
-          const trTaxa = document.createElement('tr');
-          trTaxa.innerHTML = `
-            <td>Taxa de Materiais Extras / Deslocamento</td>
-            <td class="col-center">1</td>
-            <td class="col-right">R$ ${taxa.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</td>
-            <td class="col-right">R$ ${taxa.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</td>
-          `;
-          corpoTabela.appendChild(trTaxa);
-        }
-
-        let totalBruto = subtotal + taxa;
-        let descontoInput = parseFloat(document.getElementById('descontoValor').value) || 0;
-        let valorDesconto = (tipoDescontoAtual === 'PCT') ? totalBruto * (descontoInput / 100) : descontoInput;
-
-        if (valorDesconto > 0) {
-          const trDesc = document.createElement('tr');
-          trDesc.innerHTML = `
-            <td colspan="3" class="col-right"><strong>Desconto Aplicado:</strong></td>
-            <td class="col-right" style="color: #e74c3c;">- R$ ${valorDesconto.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</td>
-          `;
-          corpoTabela.appendChild(trDesc);
-        }
-
-        let entrada = parseFloat(document.getElementById('entradaValor').value) || 0;
-        if (entrada > 0) {
-          const trEntrada = document.createElement('tr');
-          trEntrada.innerHTML = `
-            <td colspan="3" class="col-right"><strong>Entrada / Sinal:</strong></td>
-            <td class="col-right">R$ ${entrada.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</td>
-          `;
-          corpoTabela.appendChild(trEntrada);
-        }
-      }
-
-      document.getElementById('pdfTotalValor').innerText = document.getElementById('valorTotal').innerText;
-
-      window.print();
+    function atualizarFormaPagamento() {
+      const forma = document.getElementById('formaPagamento').value;
+      document.getElementById('resumoFormaPagamento').innerText = forma;
     }
 
-    function calcularBTUs() {
-      let comp = parseFloat(document.getElementById('arComp').value) || 0;
-      let larg = parseFloat(document.getElementById('arLarg').value) || 0;
-      let fatorSol = parseFloat(document.getElementById('arSol').value) || 600;
-      let pessoas = parseInt(document.getElementById('arPessoas').value) || 1;
-      let eletro = parseInt(document.getElementById('arEletro').value) || 0;
-
-      let area = comp * larg;
-      let btuPessoas = (pessoas > 1) ? (pessoas - 1) * fatorSol : 0;
-      let btuEletro = eletro * 600;
-      let btuTotal = (area * fatorSol) + btuPessoas + btuEletro;
-
-      document.getElementById('resArArea').innerText = `${area.toFixed(1)} m²`;
-      document.getElementById('resArBtuExato').innerText = `${Math.round(btuTotal).toLocaleString('pt-BR')} BTU/h`;
-
-      let recomendado = '9.000 BTU/h';
-      if (btuTotal > 9000 && btuTotal <= 12000) recomendado = '12.000 BTU/h';
-      else if (btuTotal > 12000 && btuTotal <= 18000) recomendado = '18.000 BTU/h';
-      else if (btuTotal > 18000 && btuTotal <= 24000) recomendado = '24.000 BTU/h';
-      else if (btuTotal > 24000) recomendado = '30.000+ BTU/h';
-
-      document.getElementById('resArBtuRecomendado').innerText = recomendado;
-    }
-
+    /* ABA VISITAS */
     function salvarVisita() {
-      let cli = document.getElementById('vCliente').value.trim();
-      let tel = document.getElementById('vTel').value.trim();
-      let data = document.getElementById('vData').value;
-      let hora = document.getElementById('vHora').value;
-      let end = document.getElementById('vEndereco').value.trim();
-      let tipo = document.getElementById('vTipo').value;
-      let obs = document.getElementById('vObs').value.trim();
+      const cliente = document.getElementById('vCliente').value.trim();
+      const tel = document.getElementById('vTel').value.trim();
+      const data = document.getElementById('vData').value;
+      const hora = document.getElementById('vHora').value;
+      const endereco = document.getElementById('vEndereco').value.trim();
+      const tipo = document.getElementById('vTipo').value;
+      const obs = document.getElementById('vObs').value.trim();
 
-      if (!cli || !data) {
+      if (!cliente || !data) {
         alert('Preencha ao menos o nome do cliente e a data da visita.');
         return;
       }
 
-      visitas.push({ id: Date.now(), cli, tel, data, hora, end, tipo, obs });
-      
+      visitasAgendadas.push({
+        id: Date.now(),
+        cliente, tel, data, hora, endereco, tipo, obs
+      });
+
+      // Limpa formulário
       document.getElementById('vCliente').value = '';
       document.getElementById('vTel').value = '';
+      document.getElementById('vData').value = '';
+      document.getElementById('vHora').value = '';
       document.getElementById('vEndereco').value = '';
       document.getElementById('vObs').value = '';
 
       renderizarVisitas();
     }
 
-    function renderizarVisitas() {
-      let lista = document.getElementById('listaVisitas');
-      lista.innerHTML = '';
-
-      visitas.forEach(v => {
-        let li = document.createElement('li');
-        li.innerHTML = `
-          <div class="item-info">
-            <span class="item-title">${v.cli} (${v.tipo})</span>
-            <span class="item-sub">📅 ${v.data} às ${v.hora} | 📍 ${v.end}</span>
-            ${v.obs ? `<span class="item-sub">📝 ${v.obs}</span>` : ''}
-          </div>
-        `;
-        lista.appendChild(li);
-      });
+    function removerVisita(id) {
+      visitasAgendadas = visitasAgendadas.filter(v => v.id !== id);
+      renderizarVisitas();
     }
 
-    function enviarWhatsApp() {
-      let cliente = document.getElementById('clienteNome').value.trim() || 'Cliente';
-      let tel = document.getElementById('clienteTel').value.replace(/\D/g, '');
-      let forma = document.getElementById('formaPagamento').value;
-      let total = document.getElementById('valorTotal').innerText;
-      let entrada = parseFloat(document.getElementById('entradaValor').value) || 0;
+    function renderizarVisitas() {
+      const ul = document.getElementById('listaVisitas');
+      ul.innerHTML = '';
 
-      if (itensOrcamento.length === 0) {
-        alert('Adicione ao menos um serviço para gerar a mensagem!');
+      if (visitasAgendadas.length === 0) {
+        ul.innerHTML = '<li style="font-size:0.85rem; color:#666;">Nenhuma visita agendada.</li>';
         return;
       }
 
-      let msg = `*ERTEC SOLUÇÕES ELÉTRICAS*\n`;
-      msg += `*Orçamento para:* ${cliente}\n\n`;
-      msg += `*Serviços Relacionados:*\n`;
-
-      itensOrcamento.forEach(i => {
-        msg += `• ${i.nome} (${i.qtd}x) - R$ ${i.total.toFixed(2)}\n`;
+      visitasAgendadas.forEach(v => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <div class="item-info">
+            <span class="item-title">${v.cliente} (${v.tipo})</span>
+            <span class="item-sub">📅 ${v.data} às ${v.hora || 'Sem horário'} - 📍 ${v.endereco || 'Endereço não informado'}</span>
+            ${v.obs ? `<span class="item-sub" style="font-style:italic;">Obs: ${v.obs}</span>` : ''}
+          </div>
+          <button class="remove-btn" onclick="removerVisita(${v.id})">✕</button>
+        `;
+        ul.appendChild(li);
       });
+    }
 
-      let taxa = parseFloat(document.getElementById('taxaExtra').value) || 0;
+    /* ABA AR CONDICIONADO */
+    function calcularBTUs() {
+      const comp = parseFloat(document.getElementById('arComp').value) || 0;
+      const larg = parseFloat(document.getElementById('arLarg').value) || 0;
+      const fatorSol = parseInt(document.getElementById('arSol').value) || 600;
+      const pessoas = parseInt(document.getElementById('arPessoas').value) || 1;
+      const eletro = parseInt(document.getElementById('arEletro').value) || 0;
+
+      const area = comp * larg;
+      let btuCalculado = (area * fatorSol) + ((pessoas - 1) * 600) + (eletro * 600);
+
+      if (btuCalculado < 0) btuCalculado = 0;
+
+      let recomendado = '9.000 BTU/h';
+      if (btuCalculado > 9000 && btuCalculado <= 12000) recomendado = '12.000 BTU/h';
+      else if (btuCalculado > 12000 && btuCalculado <= 18000) recomendado = '18.000 BTU/h';
+      else if (btuCalculado > 18000 && btuCalculado <= 24000) recomendado = '24.000 BTU/h';
+      else if (btuCalculado > 24000) recomendado = '30.000+ BTU/h';
+
+      document.getElementById('resArArea').innerText = `${area.toFixed(1)} m²`;
+      document.getElementById('resArBtuExato').innerText = `${Math.round(btuCalculado).toLocaleString('pt-BR')} BTU/h`;
+      document.getElementById('resArBtuRecomendado').innerText = recomendado;
+    }
+
+    /* IMPRESSÃO / PDF */
+    function imprimirPDF() {
+      const cliente = document.getElementById('clienteNome').value || 'Não informado';
+      const contato = document.getElementById('clienteTel').value || 'Não informado';
+      const hoje = new Date().toLocaleDateString('pt-BR');
+
+      document.getElementById('pdfCliente').innerText = cliente;
+      document.getElementById('pdfContato').innerText = contato;
+      document.getElementById('pdfData').innerText = hoje;
+
+      const tabelaCorpo = document.getElementById('pdfTabelaCorpo');
+      tabelaCorpo.innerHTML = '';
+
+      if (itensOrcamento.length === 0) {
+        tabelaCorpo.innerHTML = `<tr><td colspan="4" style="text-align:center;">Nenhum item adicionado.</td></tr>`;
+      } else {
+        itensOrcamento.forEach(item => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${item.nome}</td>
+            <td class="col-center">${item.qtd}</td>
+            <td class="col-right">R$ ${item.precoUnit.toFixed(2)}</td>
+            <td class="col-right">R$ ${item.subtotal.toFixed(2)}</td>
+          `;
+          tabelaCorpo.appendChild(tr);
+        });
+      }
+
+      const taxa = parseFloat(document.getElementById('taxaExtra').value) || 0;
       if (taxa > 0) {
-        msg += `• Taxa de Materiais/Deslocamento: R$ ${taxa.toFixed(2)}\n`;
+        const trTaxa = document.createElement('tr');
+        trTaxa.innerHTML = `
+          <td>Taxa de Materiais / Deslocamento</td>
+          <td class="col-center">1</td>
+          <td class="col-right">R$ ${taxa.toFixed(2)}</td>
+          <td class="col-right">R$ ${taxa.toFixed(2)}</td>
+        `;
+        tabelaCorpo.appendChild(trTaxa);
       }
 
-      msg += `\n*Valor Total:* ${total}\n`;
+      const totalCalculado = calcularTotal();
+      document.getElementById('pdfTotalValor').innerText = `R$ ${totalCalculado.toFixed(2).replace('.', ',')}`;
+
+      window.print();
+    }
+
+    /* WHATSAPP */
+    function enviarWhatsApp() {
+      const cliente = document.getElementById('clienteNome').value || 'Cliente';
+      const tel = document.getElementById('clienteTel').value.replace(/\D/g, '');
+      const total = calcularTotal().toFixed(2).replace('.', ',');
+      const forma = document.getElementById('formaPagamento').value;
+      const entrada = parseFloat(document.getElementById('entradaValor').value) || 0;
+
+      let msg = `Olá *${cliente}*, segue a proposta do seu orçamento com a *ERTEC Soluções Elétricas*:\n\n`;
+      msg += `*SERVIÇOS SOLICITADOS:*\n`;
+
+      if (itensOrcamento.length === 0) {
+        msg += `- Nenhum serviço cadastrado.\n`;
+      } else {
+        itensOrcamento.forEach(item => {
+          msg += `• ${item.nome} (${item.qtd}x) - R$ ${item.subtotal.toFixed(2)}\n`;
+        });
+      }
+
+      const taxa = parseFloat(document.getElementById('taxaExtra').value) || 0;
+      if (taxa > 0) {
+        msg += `• Taxa Adicional / Deslocamento: R$ ${taxa.toFixed(2)}\n`;
+      }
+
+      msg += `\n*VALOR TOTAL:* R$ ${total}\n`;
+      msg += `*FORMA DE PAGAMENTO:* ${forma}\n`;
       if (entrada > 0) {
-        msg += `*Entrada:* R$ ${entrada.toFixed(2)}\n`;
+        msg += `*ENTRADA:* R$ ${entrada.toFixed(2).replace('.', ',')}\n`;
       }
-      msg += `*Forma de Pagamento:* ${forma}\n\n`;
-      msg += `_Orçamento válido por 15 dias._`;
+      msg += `\nFico à disposição para agendarmos a execução!`;
 
-      let url = `https://api.whatsapp.com/send?phone=${tel}&text=${encodeURIComponent(msg)}`;
+      const url = tel ? `https://wa.me/55${tel}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
       window.open(url, '_blank');
     }
-  </script>
 
+    // Inicializações
+    calcularBTUs();
+  </script>
 </body>
 </html>
