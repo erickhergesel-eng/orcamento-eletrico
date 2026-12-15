@@ -100,119 +100,149 @@
     .tag-amp { font-size: 0.6rem; color: #555; margin-top: 2px; font-weight: 600; }
     .tag-del { position: absolute; top: -6px; right: -6px; background: #e74c3c; color: #fff; border: none; border-radius: 50%; width: 16px; height: 16px; font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 
-    /* LAYOUT EXCLUSIVO PARA O PDF / IMPRESSÃO */
-    .print-only { display: none; }
+    /* VISUALIZAÇÃO DE IMPRESSÃO COMPATÍVEL COM iOS / ANDROID */
+    #printOverlay {
+      display: none;
+      background: #ffffff;
+      color: #000000;
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    }
+    body.modo-impressao { background: #ffffff; padding: 10px; }
+    body.modo-impressao .main-header,
+    body.modo-impressao .nav-tabs,
+    body.modo-impressao .tab-content { display: none !important; }
+    body.modo-impressao #printOverlay { display: block !important; }
+
+    .print-toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .print-toolbar button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-print-now { background: #107c41; color: #fff; }
+    .btn-print-back { background: #475569; color: #fff; }
+
+    .pdf-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid #1b365d;
+      padding-bottom: 12px;
+      margin-bottom: 15px;
+    }
+    .pdf-info p { font-size: 0.85rem; line-height: 1.4; color: #333; }
+    .pdf-info strong { color: #000; }
+    
+    .pdf-brand { text-align: right; }
+    .pdf-brand h2 { font-size: 1rem; color: #1b365d; margin-top: 4px; font-weight: bold; }
+    .pdf-brand p { font-size: 0.75rem; color: #555; }
+
+    .pdf-title {
+      background: #1b365d;
+      color: #fff;
+      text-align: center;
+      padding: 6px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .pdf-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    .pdf-table th {
+      background: #f1f5f9;
+      color: #1b365d;
+      border-bottom: 2px solid #cbd5e1;
+      padding: 8px;
+      font-size: 0.8rem;
+      text-align: left;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .pdf-table td {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 8px;
+      font-size: 0.85rem;
+    }
+    .pdf-table .col-center { text-align: center; }
+    .pdf-table .col-right { text-align: right; }
+
+    .pdf-terms {
+      margin-top: 25px;
+      font-size: 0.8rem;
+      color: #444;
+    }
+    .pdf-terms h4 { font-size: 0.85rem; color: #000; margin-bottom: 5px; }
+    .pdf-terms ul { list-style: none; padding-left: 0; }
+    .pdf-terms li { margin-bottom: 4px; position: relative; padding-left: 12px; }
+    .pdf-terms li::before { content: "•"; position: absolute; left: 0; }
+
+    .pdf-total {
+      margin-top: 20px;
+      text-align: right;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #1b365d;
+      border-top: 2px solid #1b365d;
+      padding-top: 10px;
+      line-height: 1.5;
+    }
+
+    .pdf-footer {
+      margin-top: 30px;
+      text-align: center;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 10px;
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+
+    .print-tags-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 20px;
+      padding: 10px;
+      border: 1px dashed #666;
+    }
+    .print-tag-item {
+      border: 1px solid #000;
+      border-top: 4px solid #000;
+      text-align: center;
+      padding: 3px;
+      min-height: 65px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .print-tag-item.mono { width: 45px; }
+    .print-tag-item.bi { width: 95px; }
+    .print-tag-item.tri { width: 145px; }
 
     @media print {
-      body { background: #fff; color: #000; padding: 0; max-width: 100%; }
-      .main-header, .nav-tabs, .card, .pagamento-card, .btn-group { display: none !important; }
-      .print-only { display: block !important; }
-
-      .pdf-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        border-bottom: 2px solid #1b365d;
-        padding-bottom: 12px;
-        margin-bottom: 15px;
-      }
-      .pdf-info p { font-size: 0.85rem; line-height: 1.4; color: #333; }
-      .pdf-info strong { color: #000; }
-      
-      .pdf-brand { text-align: right; }
-      .pdf-brand svg { width: 90px; height: auto; }
-      .pdf-brand h2 { font-size: 1rem; color: #1b365d; margin-top: 4px; font-weight: bold; }
-      .pdf-brand p { font-size: 0.75rem; color: #555; }
-
-      .pdf-title {
-        background: #1b365d;
-        color: #fff;
-        text-align: center;
-        padding: 6px;
-        font-weight: bold;
-        font-size: 0.95rem;
-        letter-spacing: 1px;
-        margin-bottom: 15px;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      .pdf-table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-bottom: 20px;
-      }
-      .pdf-table th {
-        background: #f1f5f9;
-        color: #1b365d;
-        border-bottom: 2px solid #cbd5e1;
-        padding: 8px;
-        font-size: 0.8rem;
-        text-align: left;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .pdf-table td {
-        border-bottom: 1px solid #e2e8f0;
-        padding: 8px;
-        font-size: 0.85rem;
-      }
-      .pdf-table .col-center { text-align: center; }
-      .pdf-table .col-right { text-align: right; }
-
-      .pdf-terms {
-        margin-top: 25px;
-        font-size: 0.8rem;
-        color: #444;
-      }
-      .pdf-terms h4 { font-size: 0.85rem; color: #000; margin-bottom: 5px; }
-      .pdf-terms ul { list-style: none; padding-left: 0; }
-      .pdf-terms li { margin-bottom: 4px; position: relative; padding-left: 12px; }
-      .pdf-terms li::before { content: "•"; position: absolute; left: 0; }
-
-      .pdf-total {
-        margin-top: 20px;
-        text-align: right;
-        font-size: 1.1rem;
-        font-weight: bold;
-        color: #1b365d;
-        border-top: 2px solid #1b365d;
-        padding-top: 10px;
-      }
-
-      .pdf-footer {
-        margin-top: 30px;
-        text-align: center;
-        border-top: 1px solid #cbd5e1;
-        padding-top: 10px;
-        font-size: 0.78rem;
-        color: #64748b;
-      }
-
-      /* PRINT ETIQUETAS */
-      .print-tags-container {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 4px;
-        margin-bottom: 20px;
-        padding: 10px;
-        border: 1px dashed #666;
-      }
-      .print-tag-item {
-        border: 1px solid #000;
-        border-top: 4px solid #000;
-        text-align: center;
-        padding: 3px;
-        min-height: 65px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .print-tag-item.mono { width: 45px; }
-      .print-tag-item.bi { width: 95px; }
-      .print-tag-item.tri { width: 145px; }
+      body { background: #fff; padding: 0; max-width: 100%; }
+      .print-toolbar, .ios-tip { display: none !important; }
+      #printOverlay { box-shadow: none; padding: 0; }
     }
   </style>
 </head>
@@ -331,7 +361,7 @@
             <option value="Instalação de Perfilado ou Eletrocalha Metálica (Por metro)|85">Instalação de Perfilado / Eletrocalha (Por metro) - R$ 85,00</option>
             <option value="Fixação de Eletroduto Aparente (Por metro)|60">Fixação de Eletroduto Aparente (Por metro) - R$ 60,00</option>
             <option value="Instalação de Caixa de Passagem em Alvenaria|130">Instalação de Caixa de Passagem em Alvenaria - R$ 130,00</option>
-            <option value="Instalação de Hastes de Aterramento com Caixa de Inspeção|750">Instalação de Hastes de Aterramento - R$ 750,00</option>
+            <option value="Instalação de Hastes de Aterramento com Caixa de Inspeção|750">Instalação de Hastes de Aterramento - R$ 250,00</option>
             <option value="Montagem e Instalação de Padrão de Entrada Monofásico|1200">Montagem de Padrão de Entrada (Monofásico) - R$ 1.200,00</option>
             <option value="Montagem e Instalação de Padrão de Entrada Bifásico / Trifásico|1850">Montagem de Padrão de Entrada (Bi/Trifásico) - R$ 1.850,00</option>
           </optgroup>
@@ -629,8 +659,17 @@
     </div>
   </div>
 
-  <!-- ÁREA EXCLUSIVA DE IMPRESSÃO / PDF -->
-  <div id="printArea" class="print-only"></div>
+  <!-- PRÉ-VISUALIZAÇÃO DE IMPRESSÃO / PDF (COMPATÍVEL COM iOS E ANDROID) -->
+  <div id="printOverlay">
+    <div class="print-toolbar">
+      <button type="button" class="btn-print-now" onclick="acionarImpressaoNativa()">🖨️ Imprimir / Salvar PDF</button>
+      <button type="button" class="btn-print-back" onclick="fecharModoImpressao()">← Voltar</button>
+    </div>
+    <p class="ios-tip" style="font-size:0.78rem; color:#475569; margin-bottom:12px;">
+      💡 <strong>No iPhone:</strong> toque em <em>Imprimir / Salvar PDF</em> (ou no botão Compartilhar do Safari → Imprimir) e afaste dois dedos na prévia para salvar em PDF.
+    </p>
+    <div id="printArea"></div>
+  </div>
 
   <script>
     const STORAGE_KEYS = {
@@ -643,7 +682,6 @@
     let visitasAgendadas = JSON.parse(localStorage.getItem(STORAGE_KEYS.visitas) || '[]');
     let circuitosQuadro = JSON.parse(localStorage.getItem(STORAGE_KEYS.circuitos) || '[]');
     let tipoDesconto = 'RS';
-    let modoImpressao = 'orcamento';
 
     function formatarMoeda(valor) {
       return Number(valor || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -786,8 +824,29 @@
       window.open(url, '_blank');
     }
 
+    function abrirModoImpressao(htmlConteudo) {
+      document.getElementById('printArea').innerHTML = htmlConteudo;
+      document.body.classList.add('modo-impressao');
+      window.scrollTo(0, 0);
+      setTimeout(() => {
+        acionarImpressaoNativa();
+      }, 250);
+    }
+
+    function fecharModoImpressao() {
+      document.body.classList.remove('modo-impressao');
+    }
+
+    function acionarImpressaoNativa() {
+      try {
+        window.focus();
+        window.print();
+      } catch (e) {
+        alert('Use o menu Compartilhar do navegador e toque em Imprimir para salvar em PDF.');
+      }
+    }
+
     function imprimirPDF() {
-      modoImpressao = 'orcamento';
       const cliente = document.getElementById('clienteNome').value.trim() || 'Não informado';
       const tel = document.getElementById('clienteTel').value.trim() || 'Não informado';
       const forma = document.getElementById('formaPagamento').value;
@@ -803,7 +862,7 @@
         </tr>
       `).join('');
 
-      document.getElementById('printArea').innerHTML = `
+      const html = `
         <div class="pdf-header">
           <div class="pdf-info">
             <p><strong>Cliente:</strong> ${cliente}</p>
@@ -846,7 +905,7 @@
         </div>
         <div class="pdf-footer">ERTEC Soluções Elétricas — Erick Hergesel</div>
       `;
-      window.print();
+      abrirModoImpressao(html);
     }
 
     function adicionarCircuito() {
@@ -884,7 +943,6 @@
     }
 
     function imprimirEtiquetasPDF() {
-      modoImpressao = 'etiquetas';
       const tagsHtml = circuitosQuadro.map(c => `
         <div class="print-tag-item ${c.poles}" style="border-top-color:${c.color}">
           <div style="font-size:0.65rem;font-weight:bold;">${c.num}</div>
@@ -902,7 +960,7 @@
         </tr>
       `).join('');
 
-      document.getElementById('printArea').innerHTML = `
+      const html = `
         <div class="pdf-title">IDENTIFICAÇÃO DE QUADRO DE DISTRIBUIÇÃO (QDC)</div>
         <div class="print-tags-container">${tagsHtml || '<p>Nenhuma etiqueta cadastrada.</p>'}</div>
         <table class="pdf-table">
@@ -912,7 +970,7 @@
           <tbody>${rowsHtml}</tbody>
         </table>
       `;
-      window.print();
+      abrirModoImpressao(html);
     }
 
     function salvarVisita() {
