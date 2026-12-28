@@ -1,10 +1,17 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-PT">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Erick Hergesel - ERTEC SOLUÇÕES ELÉTRICAS</title>
-  
+
+  <!-- Ícone para iPhone (requer hospedagem HTTPS e o ficheiro logo-ertec.jpg na mesma pasta) -->
+  <link rel="icon" type="image/jpeg" href="logo-ertec.jpg">
+  <link rel="apple-touch-icon" sizes="180x180" href="logo-ertec.jpg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ERTEC">
+
   <style>
     :root {
       --primary: #1b365d;
@@ -17,12 +24,12 @@
     }
     *, *::before, *::after { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
     body { background-color: var(--bg); color: var(--text); padding: 12px; max-width: 650px; margin: 0 auto; }
-    
+
     header.main-header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 18px; border-radius: 12px; text-align: center; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
-    header.main-header svg.logo-header { max-width: 130px; height: auto; border-radius: 8px; border: 2px solid rgba(255, 255, 255, 0.2); background-color: #1e1e1e; }
+    header.main-header img.logo-header { width: 112px; height: 112px; object-fit: cover; border-radius: 16px; border: 2px solid rgba(234, 179, 8, 0.7); background-color: #1e1e1e; }
     header.main-header h1 { font-size: 1.2rem; font-weight: 700; text-transform: uppercase; }
     header.main-header p { font-size: 0.8rem; opacity: 0.9; }
-    
+
     .nav-tabs { display: flex; gap: 4px; margin-bottom: 15px; flex-wrap: wrap; }
     .tab-btn { flex: 1 1 20%; padding: 10px 2px; border: none; border-radius: 8px; font-weight: bold; font-size: 0.75rem; cursor: pointer; background: #e2e8f0; color: #475569; transition: 0.2s; text-align: center; }
     .tab-btn.active { background: var(--highlight); color: #ffffff; box-shadow: 0 2px 6px rgba(37,99,235,0.3); }
@@ -32,12 +39,12 @@
 
     .card { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
     .card h2 { font-size: 1.05rem; color: var(--primary); margin-bottom: 12px; border-bottom: 2px solid var(--bg); padding-bottom: 6px; }
-    
+
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 5px; color: #444; }
     .field input, .field select, .field textarea { width: 100%; padding: 11px; border: 1px solid #ccc; border-radius: 8px; font-size: 0.92rem; outline: none; }
     .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--primary); }
-    
+
     .search-box { position: relative; margin-bottom: 10px; }
     .search-box input { padding-left: 36px; background-color: #f8fafc; border: 1px solid #cbd5e1; }
     .search-box .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 0.9rem; color: #64748b; }
@@ -47,14 +54,14 @@
 
     .btn-add { background: var(--primary); color: #fff; border: none; padding: 12px; border-radius: 8px; width: 100%; font-weight: bold; cursor: pointer; font-size: 0.95rem; margin-top: 5px; }
     .btn-clear { background: #f1f5f9; color: #b91c1c; border: 1px solid #fecaca; padding: 9px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.82rem; margin-top: 8px; width: 100%; }
-    
+
     .item-list { list-style: none; margin-top: 12px; }
     .item-list li { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #eee; background: #fafafa; border-radius: 6px; margin-bottom: 6px; }
     .item-info { display: flex; flex-direction: column; }
     .item-title { font-weight: 600; color: #222; font-size: 0.88rem; }
     .item-sub { font-size: 0.78rem; color: #666; }
     .remove-btn { color: #e74c3c; font-weight: bold; text-decoration: none; padding: 4px 8px; font-size: 1.1rem; cursor: pointer; border: none; background: transparent; }
-    
+
     .total-box { background: var(--accent); color: #fff; border-radius: 10px; padding: 15px; text-align: center; margin-top: 15px; }
     .total-box span { font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; }
     .total-box h3 { font-size: 1.6rem; margin-top: 2px; }
@@ -68,7 +75,7 @@
     .quick-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; margin-bottom: 12px; }
     .pill-btn { flex: 1 1 20%; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 20px; background: #ffffff; color: #2563eb; font-size: 0.78rem; font-weight: 600; cursor: pointer; text-align: center; }
     .section-label { font-size: 0.75rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; margin-top: 12px; }
-    
+
     .btn-group { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
     .btn-whatsapp { background: #25d366; color: #fff; border: none; padding: 13px; border-radius: 8px; font-size: 0.95rem; font-weight: bold; cursor: pointer; text-align: center; text-decoration: none; display: block; }
     .btn-pdf { background: #e74c3c; color: #fff; border: none; padding: 13px; border-radius: 8px; font-size: 0.95rem; font-weight: bold; cursor: pointer; text-align: center; }
@@ -100,14 +107,7 @@
     .tag-amp { font-size: 0.6rem; color: #555; margin-top: 2px; font-weight: 600; }
     .tag-del { position: absolute; top: -6px; right: -6px; background: #e74c3c; color: #fff; border: none; border-radius: 50%; width: 16px; height: 16px; font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 
-    #printOverlay {
-      display: none;
-      background: #ffffff;
-      color: #000000;
-      padding: 16px;
-      border-radius: 12px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
-    }
+    #printOverlay { display: none; background: #ffffff; color: #000000; padding: 16px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
     body.modo-impressao { background: #ffffff; padding: 10px; }
     body.modo-impressao .main-header,
     body.modo-impressao .nav-tabs,
@@ -127,7 +127,6 @@
     .pdf-brand p { font-size: 0.75rem; color: #555; }
 
     .pdf-title { background: #1b365d; color: #fff; text-align: center; padding: 6px; font-weight: bold; font-size: 0.95rem; letter-spacing: 1px; margin-bottom: 15px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-
     .pdf-section-title { font-size: 0.85rem; font-weight: 700; color: #1b365d; margin: 12px 0 6px; text-transform: uppercase; }
 
     .pdf-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
@@ -161,13 +160,7 @@
 <body>
 
   <header class="main-header">
-    <svg class="logo-header" viewBox="0 0 400 350" xmlns="http://www.w3.org/2000/svg">
-      <rect width="400" height="350" rx="20" fill="#1e1e1e"/>
-      <circle cx="200" cy="120" r="70" fill="none" stroke="#eab308" stroke-width="18"/>
-      <path d="M200 70 L200 125" stroke="#eab308" stroke-width="18" stroke-linecap="round"/>
-      <text x="200" y="245" font-family="'Segoe UI', Arial, sans-serif" font-weight="900" font-size="62" fill="#808080" text-anchor="middle">ER<tspan fill="#eab308">TEC</tspan></text>
-      <text x="200" y="295" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="28" fill="#ffffff" text-anchor="middle">Soluções Elétricas</text>
-    </svg>
+    <img class="logo-header" src="logo-ertec.jpg" alt="Logotipo ERTEC Soluções Elétricas">
     <h1>ERTEC SOLUÇÕES ELÉTRICAS</h1>
     <p>Erick Hergesel - Elétrica, Climatização Residencial &amp; Segurança Eletrônica</p>
   </header>
@@ -207,7 +200,6 @@
         <label>Selecione o Serviço:</label>
         <select id="servicoSelect" size="8" style="height: auto; max-height: 220px;" onchange="verificarItemCustomizado()">
           <option value="" selected>-- Selecione um serviço abaixo --</option>
-
           <optgroup label="── VISITA E HORAS DE TRABALHO ──">
             <option value="Visita Técnica / Avaliação Diagnóstica simples|85">Visita Técnica / Avaliação Diagnóstica simples - R$ 85,00</option>
             <option value="Hora de Trabalho Comum (Residencial)|110">Hora de Trabalho Comum (Residencial) - R$ 110,00</option>
@@ -215,7 +207,6 @@
             <option value="Diária de Eletricista (Período de 8h útil)|375">Diária de Eletricista (Período de 8h útil) - R$ 375,00</option>
             <option value="Taxa de Plantão / Emergência (Madrugada ou Finais de Semana)|150">Taxa de Plantão / Emergência - R$ 150,00</option>
           </optgroup>
-
           <optgroup label="── ILUMINAÇÃO E AUTOMAÇÃO ──">
             <option value="Instalação de Plafon, Arandela ou Luminária Simples|95">Instalação de Plafon, Arandela ou Luminária Simples - R$ 95,00</option>
             <option value="Instalação de Spot LED Embutido (Com furo em gesso)|85">Instalação de Spot LED Embutido (Com furo em gesso) - R$ 85,00</option>
@@ -229,7 +220,6 @@
             <option value="Instalação de Interruptor Inteligente Wi-Fi (Tuya/Sonoff)|85">Instalação Interruptor Inteligente Wi-Fi - R$ 85,00</option>
             <option value="Instalação de Dimmer de Iluminação|95">Instalação de Dimmer de Iluminação - R$ 95,00</option>
           </optgroup>
-
           <optgroup label="── TOMADAS E INTERRUPTORES ──">
             <option value="Substituição simples de Tomada ou Interruptor (Mesmo ponto)|65">Substituição simples de Tomada ou Interruptor - R$ 65,00</option>
             <option value="Instalação de Nova Tomada (Puxando fiação externa via canaleta)|125">Instalação de Nova Tomada (Canaleta externa) - R$ 125,00</option>
@@ -240,7 +230,6 @@
             <option value="Instalação de Interruptor Intermediário (Four-Way)|175">Instalação de Interruptor Intermediário (Four-Way) - R$ 175,00</option>
             <option value="Passagem de cabo guia por eletroduto obstruído|95">Passagem de cabo guia em eletroduto obstruído - R$ 95,00</option>
           </optgroup>
-
           <optgroup label="── ELETRODOMÉSTICOS E CLIMATIZAÇÃO ──">
             <option value="Instalação ou Troca de Chuveiro Elétrico (Na rede pronta)|185">Instalação ou Troca de Chuveiro Elétrico - R$ 185,00</option>
             <option value="Troca de Resistência de Chuveiro Elétrico|110">Troca de Resistência de Chuveiro Elétrico - R$ 110,00</option>
@@ -257,7 +246,6 @@
             <option value="Instalação de Cooktop ou Forno Elétrico|250">Instalação de Cooktop ou Forno Elétrico - R$ 250,00</option>
             <option value="Instalação de Aquecedor de Água / Boiler Elétrico|320">Instalação de Aquecedor / Boiler Elétrico - R$ 320,00</option>
           </optgroup>
-
           <optgroup label="── QUADROS, DISJUNTORES E INFRAESTRUTURA ──">
             <option value="Substituição de Disjuntor Monopolar Comum|70">Substituição de Disjuntor Monopolar - R$ 70,00</option>
             <option value="Substituição de Disjuntor Bipolar ou Tripolar|120">Substituição de Disjuntor Bipolar ou Tripolar - R$ 120,00</option>
@@ -276,7 +264,6 @@
             <option value="Montagem e Instalação de Padrão de Entrada Monofásico|1200">Montagem de Padrão de Entrada (Monofásico) - R$ 1.200,00</option>
             <option value="Montagem e Instalação de Padrão de Entrada Bifásico / Trifásico|1850">Montagem de Padrão de Entrada (Bi/Trifásico) - R$ 1.850,00</option>
           </optgroup>
-
           <optgroup label="── SEGURANÇA ELETRÔNICA, PORTÕES E INTERFONIA ──">
             <option value="Instalação de Câmera de Segurança / CFTV (Por ponto)|140">Instalação de Câmera CFTV (Por ponto) - R$ 140,00</option>
             <option value="Configuração e Instalação de DVR / NVR e Acesso Remoto|220">Instalação e Config. de DVR / NVR - R$ 220,00</option>
@@ -284,7 +271,6 @@
             <option value="Instalação de Fechadura Elétrica / Eletroímã|165">Instalação de Fechadura Elétrica - R$ 165,00</option>
             <option value="Ligação Elétrica e Configuração de Motor de Portão|240">Ligação e Config. de Motor de Portão - R$ 240,00</option>
           </optgroup>
-
           <optgroup label="── MANUTENÇÃO, REFORMAS E LAUDOS ──">
             <option value="Investigação e Correção de Curto-Circuito / Fuga|350">Investigação e Correção de Curto-Circuito - R$ 350,00</option>
             <option value="Substituição de Fiação Antiga / Condutores derretidos (Por cômodo)|450">Substituição de Fiação Antiga (Por cômodo) - R$ 450,00</option>
@@ -297,7 +283,40 @@
             <option value="Reforma Elétrica Total (Casa até 150m²)|10500">Reforma Elétrica Total (Casa até 150m²) - R$ 10.500,00</option>
             <option value="Emissão de TRT / ART de Execução Elétrica|650">Emissão de TRT / ART Elétrica - R$ 650,00</option>
           </optgroup>
-
+          <optgroup label="── CLIMATIZAÇÃO E REFRIGERAÇÃO (EXTRAS) ──">
+            <option value="Instalação de Suporte / Mão Francesa / Coxim (Par)|90">Instalação de Suporte / Coxim (Par) - R$ 90,00</option>
+            <option value="Prolongamento / Deslocamento de Linha Frigorígena (Por metro)|130">Prolongamento de Linha (Por metro) - R$ 130,00</option>
+            <option value="Limpeza Química Profunda / Retirada de Evaporadora|280">Limpeza Química / Retirada Evaporadora - R$ 280,00</option>
+            <option value="Teste de Estanqueidade (Nitrogênio), Vácuo e Recolhimento|240">Estanqueidade, Vácuo e Recolhimento - R$ 240,00</option>
+            <option value="Troca de Capacitor / Sensor / Placa Eletrônica (Mão de obra)|180">Troca de Capacitor / Sensor / Placa - R$ 180,00</option>
+            <option value="Instalação de Bomba de Dreno / Desobstrução de Dreno|140">Bomba de Dreno / Desobstrução - R$ 140,00</option>
+          </optgroup>
+          <optgroup label="── QDC, PROTEÇÃO E MEDIÇÃO (EXTRAS) ──">
+            <option value="Instalação de DPS Duplo / Classe I-II em Quadro|190">Instalação de DPS Duplo / I-II - R$ 190,00</option>
+            <option value="Instalação de Relé de Falta de Fase / Protetor de Tensão|210">Relé de Falta de Fase / Protetor - R$ 210,00</option>
+            <option value="Reapertos Gerais e Inspeção Preventiva em QDC|260">Reapertos e Inspeção em QDC - R$ 260,00</option>
+            <option value="Correção de Rabicho / Tomada Queimada (Conector Wago/Borne)|110">Correção Tomada Queimada / Wago - R$ 110,00</option>
+            <option value="Instalação de Caixa de Sobrepor / Condulete com Tomadas|135">Condulete / Caixa Sobrepor - R$ 135,00</option>
+            <option value="Passagem de Cabo PP / Aterramento Complementar|160">Cabo PP / Aterramento Complementar - R$ 160,00</option>
+          </optgroup>
+          <optgroup label="── ILUMINAÇÃO E AUTOMAÇÃO (EXTRAS) ──">
+            <option value="Instalação de Perfil de LED Embutido / Sobrepor (Por metro)|110">Perfil de LED (Por metro) - R$ 110,00</option>
+            <option value="Instalação de Trilho Eletrificado com Spots|170">Trilho Eletrificado com Spots - R$ 170,00</option>
+            <option value="Configuração de Roteador / Hub Zigbee / Cenas|140">Config. Hub Zigbee / Automação - R$ 140,00</option>
+            <option value="Troca de Reator ou Driver de Luminária|85">Troca de Reator / Driver - R$ 85,00</option>
+          </optgroup>
+          <optgroup label="── SEGURANÇA E CONTROLE DE ACESSO (EXTRAS) ──">
+            <option value="Instalação de Cerca Elétrica / Concertina (Por metro)|75">Cerca Elétrica / Concertina (Por metro) - R$ 75,00</option>
+            <option value="Instalação de Interfone com Vídeo / Porteiro Coletivo|260">Interfone com Vídeo / Coletivo - R$ 260,00</option>
+            <option value="Manutenção Preventiva em CFTV (Lentes, Conectores, HD)|180">Manutenção Preventiva CFTV - R$ 180,00</option>
+            <option value="Instalação de Sensor de Abertura / Alarme Residencial|120">Sensor de Abertura / Alarme - R$ 120,00</option>
+          </optgroup>
+          <optgroup label="── COMANDOS, MOTORES E PAINÉIS ──">
+            <option value="Fechamento de Motor Trifásico e Teste de Isolação|220">Fechamento Motor Trifásico / Megôhmetro - R$ 220,00</option>
+            <option value="Parametrização / Backup de Inversor ou Soft-Starter|290">Parametrização Inversor / Soft-Starter - R$ 290,00</option>
+            <option value="Troca de Contatora, Relé Térmico ou Botoeira|160">Troca Contatora / Relé / Botoeira - R$ 160,00</option>
+            <option value="Montagem de Comando (Partida Direta / Estrela-Triângulo)|580">Montagem de Comando (Mão de obra) - R$ 580,00</option>
+          </optgroup>
           <optgroup label="── ITENS PERSONALIZADOS ──">
             <option value="CUSTOM_OBRA|0">🔧 Mão de Obra Extra / Adicional (Digitar)</option>
             <option value="CUSTOM_MAT|0">📦 Material Extra / Infraestrutura (Digitar)</option>
@@ -338,7 +357,7 @@
 
       <div class="pagamento-card">
         <div class="pagamento-title">
-          💳 
+          💳
           <div>
             Desconto, entrada e pagamento
             <span class="sub" id="resumoFormaPagamento">PIX à vista</span>
@@ -392,12 +411,8 @@
     <div class="card">
       <h2>⚡ Criador de Etiquetas de Quadro (QDC)</h2>
       <p style="font-size:0.8rem; color:#666; margin-bottom:12px;">Cadastre os disjuntores do quadro para gerar as etiquetas dos módulos e a lista de identificação da tampa.</p>
-      
       <div class="field-row">
-        <div class="field">
-          <label>Nº do Circuito:</label>
-          <input type="text" id="eqNum" placeholder="Ex: C1 ou 01">
-        </div>
+        <div class="field"><label>Nº do Circuito:</label><input type="text" id="eqNum" placeholder="Ex: C1 ou 01"></div>
         <div class="field">
           <label>Tipo / Pólos:</label>
           <select id="eqPoles">
@@ -407,7 +422,6 @@
           </select>
         </div>
       </div>
-
       <div class="field-row">
         <div class="field">
           <label>Ícone / Tipo:</label>
@@ -422,25 +436,15 @@
             <option value="🛡️|#475569">🛡️ DPS (Protetor)</option>
           </select>
         </div>
-        <div class="field">
-          <label>Amperagem (A):</label>
-          <input type="text" id="eqAmp" placeholder="Ex: 20A ou 32A">
-        </div>
+        <div class="field"><label>Amperagem (A):</label><input type="text" id="eqAmp" placeholder="Ex: 20A ou 32A"></div>
       </div>
-
-      <div class="field">
-        <label>Descrição do Circuito / Cômodo:</label>
-        <input type="text" id="eqNome" placeholder="Ex: Tomadas Cozinha / Iluminação Salas">
-      </div>
-
+      <div class="field"><label>Descrição do Circuito / Cômodo:</label><input type="text" id="eqNome" placeholder="Ex: Tomadas Cozinha / Iluminação Salas"></div>
       <button type="button" class="btn-add" onclick="adicionarCircuito()">+ Adicionar Disjuntor ao Quadro</button>
     </div>
 
     <div class="card">
       <h2>🎛️ Vista Frontal dos Disjuntores</h2>
-      <p style="font-size:0.75rem; color:#666;">Prévia visual de como as etiquetas ficarão coladas nos módulos:</p>
       <div class="grid-etiquetas" id="containerEtiquetas"></div>
-
       <button type="button" class="btn-pdf" style="margin-top:15px; width: 100%;" onclick="imprimirEtiquetasPDF()">🖨️ Imprimir Etiquetas e Tabela do Quadro</button>
     </div>
   </div>
@@ -449,24 +453,12 @@
   <div id="visitasTab" class="tab-content">
     <div class="card">
       <h2>🚗 Agendar Nova Visita Técnica</h2>
-      <div class="field">
-        <label>Nome do Cliente / Local:</label>
-        <input type="text" id="visitaCliente" placeholder="Ex: Maria Souza - Centro">
-      </div>
+      <div class="field"><label>Nome do Cliente / Local:</label><input type="text" id="visitaCliente" placeholder="Ex: Maria Souza - Centro"></div>
       <div class="field-row">
-        <div class="field">
-          <label>Data:</label>
-          <input type="date" id="visitaData">
-        </div>
-        <div class="field">
-          <label>Horário:</label>
-          <input type="time" id="visitaHora">
-        </div>
+        <div class="field"><label>Data:</label><input type="date" id="visitaData"></div>
+        <div class="field"><label>Horário:</label><input type="time" id="visitaHora"></div>
       </div>
-      <div class="field">
-        <label>Observações / Serviço:</label>
-        <textarea id="visitaObs" rows="2" placeholder="Ex: Verificar queda de disjuntor e medir aterramento"></textarea>
-      </div>
+      <div class="field"><label>Observações / Serviço:</label><textarea id="visitaObs" rows="2" placeholder="Ex: Verificar queda de disjuntor e medir aterramento"></textarea></div>
       <button type="button" class="btn-add" onclick="adicionarVisita()">+ Salvar Visita</button>
       <ul class="item-list" id="listaVisitas"></ul>
     </div>
@@ -480,17 +472,10 @@
         <button type="button" class="sub-btn active" onclick="trocarSubAr('calcAr', this)">Calculadora BTU</button>
         <button type="button" class="sub-btn" onclick="trocarSubAr('tabelaAr', this)">Tabela Técnica</button>
       </div>
-
       <div id="calcAr" class="sub-ar-content active">
         <div class="field-row">
-          <div class="field">
-            <label>Área (m²):</label>
-            <input type="number" id="arArea" value="15" min="1" oninput="calcularBTU()">
-          </div>
-          <div class="field">
-            <label>Pessoas:</label>
-            <input type="number" id="arPessoas" value="2" min="1" oninput="calcularBTU()">
-          </div>
+          <div class="field"><label>Área (m²):</label><input type="number" id="arArea" value="15" min="1" oninput="calcularBTU()"></div>
+          <div class="field"><label>Pessoas:</label><input type="number" id="arPessoas" value="2" min="1" oninput="calcularBTU()"></div>
         </div>
         <div class="field">
           <label>Incidência de Sol:</label>
@@ -505,16 +490,9 @@
           <div class="result-row"><span>Circuito / Disjuntor (220V):</span><span class="val" id="arDisjuntor">Cabo 2,5 mm² / Bipolar 16A–20A</span></div>
         </div>
       </div>
-
       <div id="tabelaAr" class="sub-ar-content">
         <table class="tech-table">
-          <thead>
-            <tr>
-              <th>Capacidade</th>
-              <th>Cabo (220V)</th>
-              <th>Disjuntor</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Capacidade</th><th>Cabo (220V)</th><th>Disjuntor</th></tr></thead>
           <tbody>
             <tr><td>9.000 / 12.000 BTU</td><td>2,5 mm²</td><td>Bipolar 16A / 20A</td></tr>
             <tr><td>18.000 BTU</td><td>2,5 mm²</td><td>Bipolar 20A</td></tr>
@@ -526,14 +504,13 @@
     </div>
   </div>
 
-  <!-- OVERLAY DE IMPRESSÃO / PDF -->
   <div id="printOverlay">
     <div class="print-toolbar">
       <button type="button" class="btn-print-now" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
       <button type="button" class="btn-print-back" onclick="fecharImpressao()">← Voltar</button>
     </div>
     <p class="ios-tip" style="font-size:0.78rem; color:#64748b; margin-bottom:12px;">
-      Dica: No celular ou PC, use o menu de compartilhamento/impressão para salvar como PDF.
+      Dica: No telemóvel ou PC, utilize a opção de partilha/impressão para guardar em PDF.
     </p>
     <div id="printContent"></div>
   </div>
@@ -555,18 +532,13 @@
     }
 
     function salvarStorage(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch (_) {}
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {}
     }
 
     function removerStorage(key) {
-      try {
-        localStorage.removeItem(key);
-      } catch (_) {}
+      try { localStorage.removeItem(key); } catch (_) {}
     }
 
-    // Orçamento sempre começa vazio ao atualizar ou reabrir a página
     let itensOrcamento = [];
     let circuitosQDC = lerStorage(STORAGE_KEYS.circuitos, []);
     let visitasAgendadas = lerStorage(STORAGE_KEYS.visitas, []);
@@ -575,16 +547,11 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       removerStorage(STORAGE_KEYS.itens);
-
       const select = document.getElementById('servicoSelect');
       opcoesOriginaisSelect = Array.from(select.querySelectorAll('optgroup')).map(group => ({
         label: group.label,
-        options: Array.from(group.options).map(opt => ({
-          value: opt.value,
-          text: opt.text
-        }))
+        options: Array.from(group.options).map(opt => ({ value: opt.value, text: opt.text }))
       }));
-
       resetarCamposOrcamento();
       renderizarCircuitos();
       renderizarVisitas();
@@ -609,7 +576,6 @@
       const termo = document.getElementById('buscaServico').value.toLowerCase().trim();
       const select = document.getElementById('servicoSelect');
       select.innerHTML = '<option value="">-- Selecione um serviço abaixo --</option>';
-
       opcoesOriginaisSelect.forEach(group => {
         const filtradas = group.options.filter(opt => opt.text.toLowerCase().includes(termo));
         if (filtradas.length > 0) {
@@ -628,24 +594,16 @@
 
     function verificarItemCustomizado() {
       const val = document.getElementById('servicoSelect').value;
-      const box = document.getElementById('campoCustomBox');
-      box.style.display = (val && val.startsWith('CUSTOM_')) ? 'block' : 'none';
+      document.getElementById('campoCustomBox').style.display = (val && val.startsWith('CUSTOM_')) ? 'block' : 'none';
     }
 
     function adicionarItem() {
       const select = document.getElementById('servicoSelect');
       const val = select.value;
       const qtd = Math.max(1, parseFloat(document.getElementById('servicoQtd').value) || 1);
+      if (!val) { alert('Selecione um serviço na lista antes de adicionar.'); return; }
 
-      if (!val) {
-        alert('Selecione um serviço na lista antes de adicionar.');
-        return;
-      }
-
-      let nome = '';
-      let valorUnit = 0;
-      let tipo = 'servico';
-
+      let nome = '', valorUnit = 0, tipo = 'servico';
       if (val.startsWith('CUSTOM_')) {
         tipo = val.startsWith('CUSTOM_MAT') ? 'material' : 'servico';
         nome = document.getElementById('customNome').value.trim() || (tipo === 'material' ? 'Material Extra' : 'Mão de Obra Extra');
@@ -675,16 +633,11 @@
     function resetarCamposOrcamento() {
       itensOrcamento = [];
       removerStorage(STORAGE_KEYS.itens);
-      document.getElementById('clienteNome').value = '';
-      document.getElementById('clienteTel').value = '';
-      document.getElementById('buscaServico').value = '';
+      ['clienteNome', 'clienteTel', 'buscaServico', 'customNome'].forEach(id => { document.getElementById(id).value = ''; });
       document.getElementById('servicoSelect').selectedIndex = 0;
       document.getElementById('campoCustomBox').style.display = 'none';
-      document.getElementById('taxaExtra').value = '0';
-      document.getElementById('descontoValor').value = '0';
-      document.getElementById('entradaValor').value = '0';
+      ['taxaExtra', 'descontoValor', 'entradaValor'].forEach(id => { document.getElementById(id).value = '0'; });
       document.getElementById('servicoQtd').value = '1';
-      document.getElementById('customNome').value = '';
       document.getElementById('customValor').value = '0.00';
       document.getElementById('formaPagamento').value = 'PIX à vista';
       selecionarTipoDesconto('RS');
@@ -701,13 +654,12 @@
       const ul = document.getElementById('listaItens');
       ul.innerHTML = '';
       itensOrcamento.forEach((item, idx) => {
-        const subtotal = item.valorUnit * item.qtd;
         const badge = item.tipo === 'material' ? '📦 Material' : '🛠️ Serviço';
         const li = document.createElement('li');
         li.innerHTML = `
           <div class="item-info">
             <span class="item-title">${escapeHtml(item.nome)}</span>
-            <span class="item-sub">${badge} • ${item.qtd}x ${formatBRL(item.valorUnit)} = <strong>${formatBRL(subtotal)}</strong></span>
+            <span class="item-sub">${badge} • ${item.qtd}x ${formatBRL(item.valorUnit)} = <strong>${formatBRL(item.valorUnit * item.qtd)}</strong></span>
           </div>
           <button type="button" class="remove-btn" onclick="removerItem(${idx})" title="Remover">×</button>
         `;
@@ -754,22 +706,21 @@
     }
 
     function calcularTotal() {
-      const total = obterTotalLiquido();
-      document.getElementById('valorTotal').textContent = formatBRL(total);
+      document.getElementById('valorTotal').textContent = formatBRL(obterTotalLiquido());
       atualizarFormaPagamento();
     }
 
     function emojiPorServico(nome) {
       const t = String(nome || '').toLowerCase();
-      if (t.includes('visita') || t.includes('diagnóstico') || t.includes('medição')) return '🔎';
+      if (t.includes('visita') || t.includes('diagnóstico') || t.includes('medição') || t.includes('inspeção')) return '🔎';
       if (t.includes('hora') || t.includes('diária') || t.includes('plantão')) return '⏱️';
-      if (t.includes('plafon') || t.includes('spot') || t.includes('lustre') || t.includes('led') || t.includes('refletor') || t.includes('luminária') || t.includes('sensor') || t.includes('dimmer')) return '💡';
-      if (t.includes('tomada') || t.includes('interruptor') || t.includes('cabo guia')) return '🔌';
+      if (t.includes('plafon') || t.includes('spot') || t.includes('lustre') || t.includes('led') || t.includes('refletor') || t.includes('luminária') || t.includes('sensor') || t.includes('dimmer') || t.includes('trilho') || t.includes('reator')) return '💡';
+      if (t.includes('tomada') || t.includes('interruptor') || t.includes('cabo guia') || t.includes('condulete') || t.includes('rabicho')) return '🔌';
       if (t.includes('chuveiro') || t.includes('resistência') || t.includes('boiler')) return '🚿';
-      if (t.includes('ar-condicionado') || t.includes('ar split') || t.includes('gás') || t.includes('ventilador')) return '❄️';
+      if (t.includes('ar-condicionado') || t.includes('ar split') || t.includes('gás') || t.includes('ventilador') || t.includes('evaporadora') || t.includes('linha frigorígena') || t.includes('dreno') || t.includes('capacitor')) return '❄️';
       if (t.includes('cooktop') || t.includes('forno') || t.includes('exaustor') || t.includes('coifa')) return '🍳';
-      if (t.includes('disjuntor') || t.includes('dr') || t.includes('dps') || t.includes('qdc') || t.includes('padrão') || t.includes('aterramento') || t.includes('barramento')) return '⚡';
-      if (t.includes('câmera') || t.includes('cftv') || t.includes('dvr') || t.includes('interfone') || t.includes('fechadura') || t.includes('portão')) return '🛡️';
+      if (t.includes('disjuntor') || t.includes('dr') || t.includes('dps') || t.includes('qdc') || t.includes('padrão') || t.includes('aterramento') || t.includes('barramento') || t.includes('relé') || t.includes('motor') || t.includes('inversor') || t.includes('contatora') || t.includes('comando')) return '⚡';
+      if (t.includes('câmera') || t.includes('cftv') || t.includes('dvr') || t.includes('interfone') || t.includes('fechadura') || t.includes('portão') || t.includes('cerca') || t.includes('alarme')) return '🛡️';
       if (t.includes('curto') || t.includes('reforma') || t.includes('trt') || t.includes('art')) return '🛠️';
       if (t.includes('material')) return '📦';
       return '🔧';
@@ -788,52 +739,30 @@
 
       const servicos = itensOrcamento.filter(i => i.tipo !== 'material');
       const materiais = itensOrcamento.filter(i => i.tipo === 'material');
-
       const hoje = new Date();
-      const dataBR = hoje.toLocaleDateString('pt-BR');
       const codOrc = `ORC-${hoje.getFullYear()}${String(hoje.getMonth() + 1).padStart(2, '0')}${String(hoje.getDate()).padStart(2, '0')}`;
 
-      let msg = `⚡ *ERTEC SOLUÇÕES ELÉTRICAS*\n`;
-      msg += `👤 Cliente: *${cliente}*\n`;
-      msg += `📄 Ref.: *${codOrc}* | 📅 ${dataBR}\n`;
-
+      let msg = `⚡ *ERTEC SOLUÇÕES ELÉTRICAS*\n👤 Cliente: *${cliente}*\n📄 Ref.: *${codOrc}* | 📅 ${hoje.toLocaleDateString('pt-BR')}\n`;
       if (servicos.length > 0) {
         msg += `\n🛠️ *Serviços:*\n`;
-        servicos.forEach(i => {
-          const icone = emojiPorServico(i.nome);
-          msg += `${icone} ${i.qtd}x ${i.nome} — *${formatBRL(i.valorUnit * i.qtd)}*\n`;
-        });
+        servicos.forEach(i => { msg += `${emojiPorServico(i.nome)} ${i.qtd}x ${i.nome} — *${formatBRL(i.valorUnit * i.qtd)}*\n`; });
       }
-
       const temMaterialIncluso = materiais.length > 0 || taxa > 0;
       if (temMaterialIncluso) {
         msg += `\n📦 *Materiais:*\n`;
-        materiais.forEach(i => {
-          msg += `• ${i.qtd}x ${i.nome} — *${formatBRL(i.valorUnit * i.qtd)}*\n`;
-        });
-        if (taxa > 0) {
-          msg += `• Materiais / Deslocamento — *${formatBRL(taxa)}*\n`;
-        }
+        materiais.forEach(i => { msg += `• ${i.qtd}x ${i.nome} — *${formatBRL(i.valorUnit * i.qtd)}*\n`; });
+        if (taxa > 0) msg += `• Materiais / Deslocamento — *${formatBRL(taxa)}*\n`;
       }
-
       if (desconto > 0) msg += `\n🏷️ Desconto: -${formatBRL(desconto)}`;
       msg += `\n💰 *Total: ${formatBRL(total)}*`;
       if (entrada > 0) msg += `\n💵 Entrada: ${formatBRL(entrada)} | Saldo: ${formatBRL(saldo)}`;
-      msg += `\n💳 Pagamento: ${forma}\n`;
+      msg += `\n💳 Pagamento: ${forma}\n\n📌 *Condições:*\n• Validade: 10 dias corridos.\n`;
+      msg += temMaterialIncluso
+        ? `• Materiais incluídos conforme listado acima; demais itens fora do escopo à parte.\n`
+        : `• Materiais extras/fora do escopo conforme nota ou lista acordada.\n`;
+      msg += `• Execução técnica e garantia de mão de obra conforme combinado.\n\n✅ Responda *APROVADO* para agendarmos.`;
 
-      msg += `\n📌 *Condições:*\n`;
-      msg += `• Validade: 10 dias corridos.\n`;
-      if (temMaterialIncluso) {
-        msg += `• Materiais incluídos conforme listado acima; demais itens fora do escopo à parte.\n`;
-      } else {
-        msg += `• Materiais extras/fora do escopo conforme nota ou lista acordada.\n`;
-      }
-      msg += `• Execução técnica e garantia de mão de obra conforme combinado.\n\n`;
-      msg += `✅ Responda *APROVADO* para agendarmos.`;
-
-      const url = tel
-        ? `https://wa.me/55${tel}?text=${encodeURIComponent(msg)}`
-        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      const url = tel ? `https://wa.me/55${tel}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
       window.open(url, '_blank');
     }
 
@@ -852,83 +781,28 @@
       const materiais = itensOrcamento.filter(i => i.tipo === 'material');
       const temMaterialIncluso = materiais.length > 0 || taxa > 0;
 
-      const linhasServicos = servicos.map(i => `
-        <tr>
-          <td>${escapeHtml(i.nome)}</td>
-          <td class="col-center">${i.qtd}</td>
-          <td class="col-right">${formatBRL(i.valorUnit)}</td>
-          <td class="col-right">${formatBRL(i.valorUnit * i.qtd)}</td>
-        </tr>
-      `).join('');
-
-      let linhasMateriais = materiais.map(i => `
-        <tr>
-          <td>${escapeHtml(i.nome)}</td>
-          <td class="col-center">${i.qtd}</td>
-          <td class="col-right">${formatBRL(i.valorUnit)}</td>
-          <td class="col-right">${formatBRL(i.valorUnit * i.qtd)}</td>
-        </tr>
-      `).join('');
-
-      if (taxa > 0) {
-        linhasMateriais += `<tr><td>Taxa de Materiais Extras / Deslocamento</td><td class="col-center">1</td><td class="col-right">${formatBRL(taxa)}</td><td class="col-right">${formatBRL(taxa)}</td></tr>`;
-      }
-
-      const blocoServicos = `
-        <div class="pdf-section-title">Serviços</div>
-        <table class="pdf-table">
-          <thead>
-            <tr><th>Descrição</th><th class="col-center">Qtd</th><th class="col-right">Unit.</th><th class="col-right">Subtotal</th></tr>
-          </thead>
-          <tbody>${linhasServicos || '<tr><td colspan="4" class="col-center">Nenhum serviço adicionado</td></tr>'}</tbody>
-        </table>
-      `;
-
-      const blocoMateriais = temMaterialIncluso ? `
-        <div class="pdf-section-title">Materiais</div>
-        <table class="pdf-table">
-          <thead>
-            <tr><th>Descrição</th><th class="col-center">Qtd</th><th class="col-right">Unit.</th><th class="col-right">Subtotal</th></tr>
-          </thead>
-          <tbody>${linhasMateriais}</tbody>
-        </table>
-      ` : '';
-
-      const obsMaterial = temMaterialIncluso
-        ? '<li>Materiais incluídos conforme listado acima; demais itens fora do escopo seguem conforme nota ou lista acordada.</li>'
-        : '<li>Materiais específicos fora do escopo seguem conforme nota ou lista acordada.</li>';
+      const linhasServicos = servicos.map(i => `<tr><td>${escapeHtml(i.nome)}</td><td class="col-center">${i.qtd}</td><td class="col-right">${formatBRL(i.valorUnit)}</td><td class="col-right">${formatBRL(i.valorUnit * i.qtd)}</td></tr>`).join('');
+      let linhasMateriais = materiais.map(i => `<tr><td>${escapeHtml(i.nome)}</td><td class="col-center">${i.qtd}</td><td class="col-right">${formatBRL(i.valorUnit)}</td><td class="col-right">${formatBRL(i.valorUnit * i.qtd)}</td></tr>`).join('');
+      if (taxa > 0) linhasMateriais += `<tr><td>Taxa de Materiais Extras / Deslocamento</td><td class="col-center">1</td><td class="col-right">${formatBRL(taxa)}</td><td class="col-right">${formatBRL(taxa)}</td></tr>`;
 
       document.getElementById('printContent').innerHTML = `
         <div class="pdf-header">
-          <div class="pdf-info">
-            <p><strong>Cliente:</strong> ${escapeHtml(cliente)}</p>
-            <p><strong>WhatsApp:</strong> ${escapeHtml(tel)}</p>
-            <p><strong>Data:</strong> ${new Date().toLocaleDateString('pt-BR')}</p>
-          </div>
-          <div class="pdf-brand">
-            <h2>ERTEC SOLUÇÕES ELÉTRICAS</h2>
-            <p>Erick Hergesel</p>
-          </div>
+          <div class="pdf-info"><p><strong>Cliente:</strong> ${escapeHtml(cliente)}</p><p><strong>WhatsApp:</strong> ${escapeHtml(tel)}</p><p><strong>Data:</strong> ${new Date().toLocaleDateString('pt-BR')}</p></div>
+          <div class="pdf-brand"><h2>ERTEC SOLUÇÕES ELÉTRICAS</h2><p>Erick Hergesel</p></div>
         </div>
         <div class="pdf-title">ORÇAMENTO DE SERVIÇOS</div>
-        ${blocoServicos}
-        ${blocoMateriais}
+        <div class="pdf-section-title">Serviços</div>
+        <table class="pdf-table"><thead><tr><th>Descrição</th><th class="col-center">Qtd</th><th class="col-right">Unit.</th><th class="col-right">Subtotal</th></tr></thead><tbody>${linhasServicos || '<tr><td colspan="4" class="col-center">Nenhum serviço adicionado</td></tr>'}</tbody></table>
+        ${temMaterialIncluso ? `<div class="pdf-section-title">Materiais</div><table class="pdf-table"><thead><tr><th>Descrição</th><th class="col-center">Qtd</th><th class="col-right">Unit.</th><th class="col-right">Subtotal</th></tr></thead><tbody>${linhasMateriais}</tbody></table>` : ''}
         <div class="pdf-total">
           ${desconto > 0 ? `<div>Desconto: -${formatBRL(desconto)}</div>` : ''}
           <div>Total Estimado: ${formatBRL(total)}</div>
           ${entrada > 0 ? `<div style="font-size:0.88rem; font-weight:600;">Entrada: ${formatBRL(entrada)} | Restante: ${formatBRL(saldo)}</div>` : ''}
           <div style="font-size:0.85rem; font-weight:500;">Pagamento: ${escapeHtml(forma)}</div>
         </div>
-        <div class="pdf-terms">
-          <h4>Observações e Condições</h4>
-          <ul>
-            <li>Orçamento válido por 10 dias corridos.</li>
-            ${obsMaterial}
-          </ul>
-        </div>
+        <div class="pdf-terms"><h4>Observações e Condições</h4><ul><li>Orçamento válido por 10 dias corridos.</li>${temMaterialIncluso ? '<li>Materiais incluídos conforme listado acima; demais itens fora do escopo seguem conforme nota ou lista acordada.</li>' : '<li>Materiais específicos fora do escopo seguem conforme nota ou lista acordada.</li>'}</ul></div>
         <div class="pdf-footer">ERTEC Soluções Elétricas • Elétrica, Climatização &amp; Segurança Eletrônica</div>
       `;
-
       document.body.classList.add('modo-impressao');
       window.scrollTo(0, 0);
     }
@@ -939,7 +813,6 @@
       const [icon, color] = document.getElementById('eqIcon').value.split('|');
       const amp = document.getElementById('eqAmp').value.trim() || '—';
       const nome = document.getElementById('eqNome').value.trim() || 'Circuito';
-
       circuitosQDC.push({ num, poles, icon, color, amp, nome });
       salvarStorage(STORAGE_KEYS.circuitos, circuitosQDC);
       document.getElementById('eqNum').value = '';
@@ -960,40 +833,15 @@
         const div = document.createElement('div');
         div.className = `tag-disjuntor ${c.poles}`;
         div.style.borderTopColor = c.color;
-        div.innerHTML = `
-          <button type="button" class="tag-del" onclick="removerCircuito(${idx})">×</button>
-          <span class="tag-num">${escapeHtml(c.num)}</span>
-          <span class="tag-icon">${c.icon}</span>
-          <span class="tag-nome">${escapeHtml(c.nome)}</span>
-          <span class="tag-amp">${escapeHtml(c.amp)}</span>
-        `;
+        div.innerHTML = `<button type="button" class="tag-del" onclick="removerCircuito(${idx})">×</button><span class="tag-num">${escapeHtml(c.num)}</span><span class="tag-icon">${c.icon}</span><span class="tag-nome">${escapeHtml(c.nome)}</span><span class="tag-amp">${escapeHtml(c.amp)}</span>`;
         container.appendChild(div);
       });
     }
 
     function imprimirEtiquetasPDF() {
-      const tagsHtml = circuitosQDC.map(c => `
-        <div class="print-tag-item ${c.poles}" style="border-top-color:${c.color};">
-          <div style="font-size:0.65rem; font-weight:bold;">${escapeHtml(c.num)}</div>
-          <div style="font-size:0.9rem;">${c.icon}</div>
-          <div style="font-size:0.62rem; font-weight:bold; line-height:1.1;">${escapeHtml(c.nome)}</div>
-          <div style="font-size:0.58rem;">${escapeHtml(c.amp)}</div>
-        </div>
-      `).join('');
-
-      const rowsHtml = circuitosQDC.map(c => `
-        <tr><td>${escapeHtml(c.num)}</td><td>${c.icon} ${escapeHtml(c.nome)}</td><td>${c.poles.toUpperCase()}</td><td>${escapeHtml(c.amp)}</td></tr>
-      `).join('');
-
-      document.getElementById('printContent').innerHTML = `
-        <div class="pdf-title">ETIQUETAS E QUADRO DE CARGAS (QDC)</div>
-        <div class="print-tags-container">${tagsHtml || '<p>Nenhum circuito cadastrado.</p>'}</div>
-        <table class="pdf-table">
-          <thead><tr><th>Circuito</th><th>Descrição</th><th>Pólos</th><th>Corrente</th></tr></thead>
-          <tbody>${rowsHtml}</tbody>
-        </table>
-      `;
-
+      const tagsHtml = circuitosQDC.map(c => `<div class="print-tag-item ${c.poles}" style="border-top-color:${c.color};"><div style="font-size:0.65rem; font-weight:bold;">${escapeHtml(c.num)}</div><div style="font-size:0.9rem;">${c.icon}</div><div style="font-size:0.62rem; font-weight:bold; line-height:1.1;">${escapeHtml(c.nome)}</div><div style="font-size:0.58rem;">${escapeHtml(c.amp)}</div></div>`).join('');
+      const rowsHtml = circuitosQDC.map(c => `<tr><td>${escapeHtml(c.num)}</td><td>${c.icon} ${escapeHtml(c.nome)}</td><td>${c.poles.toUpperCase()}</td><td>${escapeHtml(c.amp)}</td></tr>`).join('');
+      document.getElementById('printContent').innerHTML = `<div class="pdf-title">ETIQUETAS E QUADRO DE CARGAS (QDC)</div><div class="print-tags-container">${tagsHtml || '<p>Nenhum circuito cadastrado.</p>'}</div><table class="pdf-table"><thead><tr><th>Circuito</th><th>Descrição</th><th>Pólos</th><th>Corrente</th></tr></thead><tbody>${rowsHtml}</tbody></table>`;
       document.body.classList.add('modo-impressao');
       window.scrollTo(0, 0);
     }
@@ -1003,10 +851,7 @@
       const data = document.getElementById('visitaData').value;
       const hora = document.getElementById('visitaHora').value;
       const obs = document.getElementById('visitaObs').value.trim();
-      if (!cliente) {
-        alert('Informe o cliente ou local da visita.');
-        return;
-      }
+      if (!cliente) { alert('Informe o cliente ou local da visita.'); return; }
       visitasAgendadas.push({ cliente, data, hora, obs });
       salvarStorage(STORAGE_KEYS.visitas, visitasAgendadas);
       document.getElementById('visitaCliente').value = '';
@@ -1025,13 +870,7 @@
       ul.innerHTML = '';
       visitasAgendadas.forEach((v, idx) => {
         const li = document.createElement('li');
-        li.innerHTML = `
-          <div class="item-info">
-            <span class="item-title">${escapeHtml(v.cliente)}</span>
-            <span class="item-sub">${v.data || 'Sem data'} ${v.hora || ''} — ${escapeHtml(v.obs || '')}</span>
-          </div>
-          <button type="button" class="remove-btn" onclick="removerVisita(${idx})">×</button>
-        `;
+        li.innerHTML = `<div class="item-info"><span class="item-title">${escapeHtml(v.cliente)}</span><span class="item-sub">${v.data || 'Sem data'} ${v.hora || ''} — ${escapeHtml(v.obs || '')}</span></div><button type="button" class="remove-btn" onclick="removerVisita(${idx})">×</button>`;
         ul.appendChild(li);
       });
     }
@@ -1041,7 +880,6 @@
       const pessoas = Math.max(1, parseFloat(document.getElementById('arPessoas').value) || 0);
       const fatorSol = parseFloat(document.getElementById('arSol').value) || 600;
       const btu = (area * fatorSol) + Math.max(0, pessoas - 1) * 600;
-
       document.getElementById('arResultadoBTU').textContent = `${btu.toLocaleString('pt-BR')} BTU/h`;
       if (btu <= 12500) {
         document.getElementById('arModelo').textContent = '9.000 a 12.000 BTU';
@@ -1058,18 +896,10 @@
       }
     }
 
-    function fecharImpressao() {
-      document.body.classList.remove('modo-impressao');
-    }
-
-    function formatBRL(v) {
-      return (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-    }
-
+    function fecharImpressao() { document.body.classList.remove('modo-impressao'); }
+    function formatBRL(v) { return (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
     function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
   </script>
 </body>
