@@ -15,7 +15,7 @@
       --card: #ffffff;
       --text: #333333;
     }
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
     body { background-color: var(--bg); color: var(--text); padding: 12px; max-width: 650px; margin: 0 auto; }
     
     header.main-header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 18px; border-radius: 12px; text-align: center; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
@@ -88,7 +88,6 @@
     .result-row:last-child { border-bottom: none; }
     .result-row span.val { font-weight: bold; color: var(--primary); }
 
-    /* ESTILOS DA FERRAMENTA DE ETIQUETAS DE QUADRO */
     .grid-etiquetas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 15px; background: #222; padding: 12px; border-radius: 8px; justify-content: flex-start; }
     .tag-disjuntor { background: #fff; border-radius: 4px; text-align: center; padding: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.3); position: relative; border-top: 5px solid #2563eb; display: flex; flex-direction: column; justify-content: space-between; min-height: 80px; }
     .tag-disjuntor.mono { width: 48px; }
@@ -100,7 +99,6 @@
     .tag-amp { font-size: 0.6rem; color: #555; margin-top: 2px; font-weight: 600; }
     .tag-del { position: absolute; top: -6px; right: -6px; background: #e74c3c; color: #fff; border: none; border-radius: 50%; width: 16px; height: 16px; font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 
-    /* VISUALIZAÇÃO DE IMPRESSÃO COMPATÍVEL COM iOS / ANDROID */
     #printOverlay {
       display: none;
       background: #ffffff;
@@ -115,126 +113,37 @@
     body.modo-impressao .tab-content { display: none !important; }
     body.modo-impressao #printOverlay { display: block !important; }
 
-    .print-toolbar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #cbd5e1;
-    }
-    .print-toolbar button {
-      flex: 1;
-      padding: 12px;
-      border: none;
-      border-radius: 8px;
-      font-weight: bold;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
+    .print-toolbar { display: flex; gap: 8px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #cbd5e1; }
+    .print-toolbar button { flex: 1; padding: 12px; border: none; border-radius: 8px; font-weight: bold; font-size: 0.9rem; cursor: pointer; }
     .btn-print-now { background: #107c41; color: #fff; }
     .btn-print-back { background: #475569; color: #fff; }
 
-    .pdf-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      border-bottom: 2px solid #1b365d;
-      padding-bottom: 12px;
-      margin-bottom: 15px;
-    }
+    .pdf-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #1b365d; padding-bottom: 12px; margin-bottom: 15px; }
     .pdf-info p { font-size: 0.85rem; line-height: 1.4; color: #333; }
     .pdf-info strong { color: #000; }
-    
     .pdf-brand { text-align: right; }
     .pdf-brand h2 { font-size: 1rem; color: #1b365d; margin-top: 4px; font-weight: bold; }
     .pdf-brand p { font-size: 0.75rem; color: #555; }
 
-    .pdf-title {
-      background: #1b365d;
-      color: #fff;
-      text-align: center;
-      padding: 6px;
-      font-weight: bold;
-      font-size: 0.95rem;
-      letter-spacing: 1px;
-      margin-bottom: 15px;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
+    .pdf-title { background: #1b365d; color: #fff; text-align: center; padding: 6px; font-weight: bold; font-size: 0.95rem; letter-spacing: 1px; margin-bottom: 15px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
-    .pdf-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 20px;
-    }
-    .pdf-table th {
-      background: #f1f5f9;
-      color: #1b365d;
-      border-bottom: 2px solid #cbd5e1;
-      padding: 8px;
-      font-size: 0.8rem;
-      text-align: left;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-    .pdf-table td {
-      border-bottom: 1px solid #e2e8f0;
-      padding: 8px;
-      font-size: 0.85rem;
-    }
+    .pdf-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+    .pdf-table th { background: #f1f5f9; color: #1b365d; border-bottom: 2px solid #cbd5e1; padding: 8px; font-size: 0.8rem; text-align: left; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pdf-table td { border-bottom: 1px solid #e2e8f0; padding: 8px; font-size: 0.85rem; }
     .pdf-table .col-center { text-align: center; }
     .pdf-table .col-right { text-align: right; }
 
-    .pdf-terms {
-      margin-top: 25px;
-      font-size: 0.8rem;
-      color: #444;
-    }
+    .pdf-terms { margin-top: 25px; font-size: 0.8rem; color: #444; }
     .pdf-terms h4 { font-size: 0.85rem; color: #000; margin-bottom: 5px; }
     .pdf-terms ul { list-style: none; padding-left: 0; }
     .pdf-terms li { margin-bottom: 4px; position: relative; padding-left: 12px; }
     .pdf-terms li::before { content: "•"; position: absolute; left: 0; }
 
-    .pdf-total {
-      margin-top: 20px;
-      text-align: right;
-      font-size: 1rem;
-      font-weight: bold;
-      color: #1b365d;
-      border-top: 2px solid #1b365d;
-      padding-top: 10px;
-      line-height: 1.5;
-    }
+    .pdf-total { margin-top: 20px; text-align: right; font-size: 1rem; font-weight: bold; color: #1b365d; border-top: 2px solid #1b365d; padding-top: 10px; line-height: 1.5; }
+    .pdf-footer { margin-top: 30px; text-align: center; border-top: 1px solid #cbd5e1; padding-top: 10px; font-size: 0.78rem; color: #64748b; }
 
-    .pdf-footer {
-      margin-top: 30px;
-      text-align: center;
-      border-top: 1px solid #cbd5e1;
-      padding-top: 10px;
-      font-size: 0.78rem;
-      color: #64748b;
-    }
-
-    .print-tags-container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-bottom: 20px;
-      padding: 10px;
-      border: 1px dashed #666;
-    }
-    .print-tag-item {
-      border: 1px solid #000;
-      border-top: 4px solid #000;
-      text-align: center;
-      padding: 3px;
-      min-height: 65px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
+    .print-tags-container { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 20px; padding: 10px; border: 1px dashed #666; }
+    .print-tag-item { border: 1px solid #000; border-top: 4px solid #000; text-align: center; padding: 3px; min-height: 65px; display: flex; flex-direction: column; justify-content: space-between; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .print-tag-item.mono { width: 45px; }
     .print-tag-item.bi { width: 95px; }
     .print-tag-item.tri { width: 145px; }
@@ -248,7 +157,6 @@
 </head>
 <body>
 
-  <!-- TELA WEB: CABEÇALHO -->
   <header class="main-header">
     <svg class="logo-header" viewBox="0 0 400 350" xmlns="http://www.w3.org/2000/svg">
       <rect width="400" height="350" rx="20" fill="#1e1e1e"/>
@@ -258,7 +166,7 @@
       <text x="200" y="295" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="28" fill="#ffffff" text-anchor="middle">Soluções Elétricas</text>
     </svg>
     <h1>ERTEC SOLUÇÕES ELÉTRICAS</h1>
-    <p>Erick Hergesel - Elétrica, Climatização Residencial & Segurança Eletrônica</p>
+    <p>Erick Hergesel - Elétrica, Climatização Residencial &amp; Segurança Eletrônica</p>
   </header>
 
   <div class="nav-tabs">
@@ -416,7 +324,7 @@
 
       <div class="field" style="margin-top: 15px;">
         <label>Taxa de Materiais Extras / Deslocamento (R$):</label>
-        <input type="number" id="taxaExtra" value="0" oninput="calcularTotal()">
+        <input type="number" id="taxaExtra" value="0" step="0.01" oninput="calcularTotal()">
       </div>
 
       <div class="total-box">
@@ -440,7 +348,7 @@
         </div>
 
         <div class="field">
-          <input type="number" id="descontoValor" value="0" placeholder="0" oninput="calcularTotal()">
+          <input type="number" id="descontoValor" value="0" step="0.01" placeholder="0" oninput="calcularTotal()">
         </div>
 
         <div class="section-label">ENTRADA (R$)</div>
@@ -538,154 +446,123 @@
     <div class="card">
       <h2>🚗 Agendar Nova Visita Técnica</h2>
       <div class="field">
-        <label>Nome do Cliente / Empresa:</label>
-        <input type="text" id="vCliente" placeholder="Ex: Maria Fernandes">
-      </div>
-      <div class="field">
-        <label>WhatsApp / Telefone:</label>
-        <input type="tel" id="vTel" placeholder="Ex: 15988887777">
+        <label>Nome do Cliente / Local:</label>
+        <input type="text" id="visitaCliente" placeholder="Ex: Maria Souza - Centro">
       </div>
       <div class="field-row">
         <div class="field">
           <label>Data:</label>
-          <input type="date" id="vData">
+          <input type="date" id="visitaData">
         </div>
         <div class="field">
           <label>Horário:</label>
-          <input type="time" id="vHora">
+          <input type="time" id="visitaHora">
         </div>
       </div>
       <div class="field">
-        <label>Endereço Completo:</label>
-        <input type="text" id="vEndereco" placeholder="Rua, Número, Bairro, Cidade">
+        <label>Observações / Serviço:</label>
+        <textarea id="visitaObs" rows="2" placeholder="Ex: Verificar queda de disjuntor e medir aterramento"></textarea>
       </div>
-      <div class="field">
-        <label>Tipo de Serviço / Assunto:</label>
-        <select id="vTipo">
-          <option value="Visita Diagnóstica / Orçamento">Visita Diagnóstica / Orçamento</option>
-          <option value="Instalação Elétrica">Instalação Elétrica</option>
-          <option value="Manutenção de Ar-Condicionado">Manutenção de Ar-Condicionado</option>
-          <option value="Segurança Eletrônica / CFTV">Segurança Eletrônica / CFTV</option>
-          <option value="Emergência / Manutenção">Emergência / Manutenção</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Observações / Anotações Rápidas:</label>
-        <textarea id="vObs" rows="2" placeholder="Detalhes do local, defeito relatado, etc."></textarea>
-      </div>
-      <button type="button" class="btn-add" onclick="salvarVisita()">📅 Agendar Visita</button>
-    </div>
-
-    <div class="card">
-      <h2>📌 Agenda de Visitas Téc.</h2>
+      <button type="button" class="btn-add" onclick="adicionarVisita()">+ Salvar Visita</button>
       <ul class="item-list" id="listaVisitas"></ul>
     </div>
   </div>
 
   <!-- ABA AR CONDICIONADO -->
   <div id="arTab" class="tab-content">
-    <div class="sub-tabs">
-      <button class="sub-btn active" onclick="trocarSubAr('btuSub', this)">❄️ Cálculo BTUs</button>
-      <button class="sub-btn" onclick="trocarSubAr('especsSub', this)">📐 Tabela NBR & Tubos</button>
-    </div>
+    <div class="card">
+      <h2>❄️ Dimensionamento e Referência Split</h2>
+      <div class="sub-tabs">
+        <button type="button" class="sub-btn active" onclick="trocarSubAr('calcAr', this)">Calculadora BTU</button>
+        <button type="button" class="sub-btn" onclick="trocarSubAr('tabelaAr', this)">Tabela Técnica</button>
+      </div>
 
-    <div id="btuSub" class="sub-ar-content active">
-      <div class="card">
-        <h2>🌡️ Dimensionamento de BTUs (Carga Térmica)</h2>
+      <div id="calcAr" class="sub-ar-content active">
         <div class="field-row">
           <div class="field">
-            <label>Comprimento (m):</label>
-            <input type="number" id="arComp" value="4" step="0.1" min="0.5" oninput="calcularBTUs()">
+            <label>Área (m²):</label>
+            <input type="number" id="arArea" value="15" min="1" oninput="calcularBTU()">
           </div>
           <div class="field">
-            <label>Largura (m):</label>
-            <input type="number" id="arLarg" value="3.5" step="0.1" min="0.5" oninput="calcularBTUs()">
+            <label>Pessoas:</label>
+            <input type="number" id="arPessoas" value="2" min="1" oninput="calcularBTU()">
           </div>
         </div>
-
         <div class="field">
-          <label>Exposição Solar:</label>
-          <select id="arSol" onchange="calcularBTUs()">
-            <option value="600">Sol da Manhã ou Sombra (600 BTU/m²)</option>
-            <option value="800">Sol da Tarde / Cobertura (800 BTU/m²)</option>
+          <label>Incidência de Sol:</label>
+          <select id="arSol" onchange="calcularBTU()">
+            <option value="600">Manhã / Sombra (600 BTU/m²)</option>
+            <option value="800" selected>Sol da tarde / Vidros (800 BTU/m²)</option>
           </select>
         </div>
-
-        <div class="field-row">
-          <div class="field">
-            <label>Pessoas no Ambiente:</label>
-            <input type="number" id="arPessoas" value="2" min="1" oninput="calcularBTUs()">
-          </div>
-          <div class="field">
-            <label>Eletrônicos / Lâmpadas Extras:</label>
-            <input type="number" id="arEletro" value="1" min="0" oninput="calcularBTUs()">
-          </div>
+        <div class="result-box">
+          <div class="result-row"><span>Capacidade Estimada:</span><span class="val" id="arResultadoBTU">13.600 BTU/h</span></div>
+          <div class="result-row"><span>Modelo Sugerido:</span><span class="val" id="arModelo">12.000 a 18.000 BTU</span></div>
+          <div class="result-row"><span>Circuito / Disjuntor (220V):</span><span class="val" id="arDisjuntor">Cabo 2,5 mm² / Bipolar 16A–20A</span></div>
         </div>
-
-        <div class="result-box" id="resultadoBTU"></div>
       </div>
-    </div>
 
-    <div id="especsSub" class="sub-ar-content">
-      <div class="card">
-        <h2>📐 Referência Split (Tubulação & Disjuntor)</h2>
+      <div id="tabelaAr" class="sub-ar-content">
         <table class="tech-table">
           <thead>
             <tr>
               <th>Capacidade</th>
-              <th>Sucção / Líquido</th>
+              <th>Cabo (220V)</th>
               <th>Disjuntor</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>9.000 / 12.000 BTU</td>
-              <td>3/8" e 1/4"</td>
-              <td>10A a 16A</td>
-            </tr>
-            <tr>
-              <td>18.000 / 24.000 BTU</td>
-              <td>1/2" e 1/4"</td>
-              <td>16A a 25A</td>
-            </tr>
-            <tr>
-              <td>30.000 BTU</td>
-              <td>5/8" e 3/8"</td>
-              <td>25A a 32A</td>
-            </tr>
+            <tr><td>9.000 / 12.000 BTU</td><td>2,5 mm²</td><td>Bipolar 16A / 20A</td></tr>
+            <tr><td>18.000 BTU</td><td>2,5 mm²</td><td>Bipolar 20A</td></tr>
+            <tr><td>24.000 BTU</td><td>4,0 mm²</td><td>Bipolar 25A / 32A</td></tr>
+            <tr><td>30.000 BTU</td><td>4,0 mm²</td><td>Bipolar 32A</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </div>
 
-  <!-- PRÉ-VISUALIZAÇÃO DE IMPRESSÃO / PDF (COMPATÍVEL COM iOS E ANDROID) -->
+  <!-- OVERLAY DE IMPRESSÃO / PDF -->
   <div id="printOverlay">
     <div class="print-toolbar">
-      <button type="button" class="btn-print-now" onclick="acionarImpressaoNativa()">🖨️ Imprimir / Salvar PDF</button>
-      <button type="button" class="btn-print-back" onclick="fecharModoImpressao()">← Voltar</button>
+      <button type="button" class="btn-print-now" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+      <button type="button" class="btn-print-back" onclick="fecharImpressao()">← Voltar</button>
     </div>
-    <p class="ios-tip" style="font-size:0.78rem; color:#475569; margin-bottom:12px;">
-      💡 <strong>No iPhone:</strong> toque em <em>Imprimir / Salvar PDF</em> (ou no botão Compartilhar do Safari → Imprimir) e afaste dois dedos na prévia para salvar em PDF.
+    <p class="ios-tip" style="font-size:0.78rem; color:#64748b; margin-bottom:12px;">
+      Dica: No celular ou PC, use o menu de compartilhamento/impressão para salvar como PDF.
     </p>
-    <div id="printArea"></div>
+    <div id="printContent"></div>
   </div>
 
   <script>
     const STORAGE_KEYS = {
       itens: 'ertec_orcamento_itens_v1',
-      visitas: 'ertec_visitas_v1',
-      circuitos: 'ertec_circuitos_v1'
+      circuitos: 'ertec_circuitos_v1',
+      visitas: 'ertec_visitas_v1'
     };
 
     let itensOrcamento = JSON.parse(localStorage.getItem(STORAGE_KEYS.itens) || '[]');
+    let circuitosQDC = JSON.parse(localStorage.getItem(STORAGE_KEYS.circuitos) || '[]');
     let visitasAgendadas = JSON.parse(localStorage.getItem(STORAGE_KEYS.visitas) || '[]');
-    let circuitosQuadro = JSON.parse(localStorage.getItem(STORAGE_KEYS.circuitos) || '[]');
     let tipoDesconto = 'RS';
+    let opcoesOriginaisSelect = [];
 
-    function formatarMoeda(valor) {
-      return Number(valor || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-    }
+    document.addEventListener('DOMContentLoaded', () => {
+      const select = document.getElementById('servicoSelect');
+      opcoesOriginaisSelect = Array.from(select.querySelectorAll('optgroup')).map(group => ({
+        label: group.label,
+        options: Array.from(group.options).map(opt => ({
+          value: opt.value,
+          text: opt.text
+        }))
+      }));
+
+      renderizarItens();
+      renderizarCircuitos();
+      renderizarVisitas();
+      calcularTotal();
+      calcularBTU();
+    });
 
     function trocarAba(tabId, btn) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
@@ -704,56 +581,60 @@
     function filtrarServicos() {
       const termo = document.getElementById('buscaServico').value.toLowerCase().trim();
       const select = document.getElementById('servicoSelect');
-      Array.from(select.options).forEach(opt => {
-        if (!opt.value) {
-          opt.hidden = false;
-          return;
+      select.innerHTML = '<option value="">-- Selecione um serviço abaixo --</option>';
+
+      opcoesOriginaisSelect.forEach(group => {
+        const filtradas = group.options.filter(opt => opt.text.toLowerCase().includes(termo));
+        if (filtradas.length > 0) {
+          const optgroup = document.createElement('optgroup');
+          optgroup.label = group.label;
+          filtradas.forEach(opt => {
+            const option = document.createElement('option');
+            option.value = opt.value;
+            option.textContent = opt.text;
+            optgroup.appendChild(option);
+          });
+          select.appendChild(optgroup);
         }
-        opt.hidden = termo !== '' && !opt.text.toLowerCase().includes(termo);
-      });
-      Array.from(select.getElementsByTagName('optgroup')).forEach(group => {
-        const hasVisible = Array.from(group.children).some(opt => !opt.hidden);
-        group.hidden = !hasVisible;
       });
     }
 
     function verificarItemCustomizado() {
       const val = document.getElementById('servicoSelect').value;
       const box = document.getElementById('campoCustomBox');
-      box.style.display = (val === 'CUSTOM_OBRA|0' || val === 'CUSTOM_MAT|0') ? 'block' : 'none';
+      box.style.display = (val.startsWith('CUSTOM_')) ? 'block' : 'none';
     }
 
     function adicionarItem() {
       const select = document.getElementById('servicoSelect');
-      const qtd = Math.max(1, Number(document.getElementById('servicoQtd').value) || 1);
-      if (!select.value) {
+      const val = select.value;
+      const qtd = Math.max(1, parseFloat(document.getElementById('servicoQtd').value) || 1);
+
+      if (!val) {
         alert('Selecione um serviço antes de adicionar.');
         return;
       }
 
       let nome = '';
-      let preco = 0;
+      let valorUnit = 0;
 
-      if (select.value === 'CUSTOM_OBRA|0' || select.value === 'CUSTOM_MAT|0') {
-        nome = document.getElementById('customNome').value.trim() || (select.value.startsWith('CUSTOM_OBRA') ? 'Mão de Obra Extra' : 'Material Extra');
-        preco = Number(document.getElementById('customValor').value) || 0;
+      if (val.startsWith('CUSTOM_')) {
+        nome = document.getElementById('customNome').value.trim() || (val.startsWith('CUSTOM_OBRA') ? 'Mão de Obra Extra' : 'Material Extra');
+        valorUnit = parseFloat(document.getElementById('customValor').value) || 0;
       } else {
-        const [desc, valor] = select.value.split('|');
+        const [desc, preco] = val.split('|');
         nome = desc;
-        preco = Number(valor) || 0;
+        valorUnit = parseFloat(preco) || 0;
       }
 
-      itensOrcamento.push({ nome, preco, qtd });
+      itensOrcamento.push({ nome, valorUnit, qtd });
       localStorage.setItem(STORAGE_KEYS.itens, JSON.stringify(itensOrcamento));
-      document.getElementById('servicoQtd').value = 1;
-      document.getElementById('customNome').value = '';
-      document.getElementById('customValor').value = '0.00';
       renderizarItens();
       calcularTotal();
     }
 
-    function removerItem(index) {
-      itensOrcamento.splice(index, 1);
+    function removerItem(idx) {
+      itensOrcamento.splice(idx, 1);
       localStorage.setItem(STORAGE_KEYS.itens, JSON.stringify(itensOrcamento));
       renderizarItens();
       calcularTotal();
@@ -761,15 +642,19 @@
 
     function renderizarItens() {
       const ul = document.getElementById('listaItens');
-      ul.innerHTML = itensOrcamento.map((item, idx) => `
-        <li>
+      ul.innerHTML = '';
+      itensOrcamento.forEach((item, idx) => {
+        const subtotal = item.valorUnit * item.qtd;
+        const li = document.createElement('li');
+        li.innerHTML = `
           <div class="item-info">
-            <span class="item-title">${item.nome}</span>
-            <span class="item-sub">${item.qtd}x ${formatarMoeda(item.preco)} = ${formatarMoeda(item.qtd * item.preco)}</span>
+            <span class="item-title">${escapeHtml(item.nome)}</span>
+            <span class="item-sub">${item.qtd}x ${formatBRL(item.valorUnit)} = <strong>${formatBRL(subtotal)}</strong></span>
           </div>
           <button type="button" class="remove-btn" onclick="removerItem(${idx})" title="Remover">×</button>
-        </li>
-      `).join('');
+        `;
+        ul.appendChild(li);
+      });
     }
 
     function selecionarTipoDesconto(tipo) {
@@ -779,30 +664,13 @@
       calcularTotal();
     }
 
-    function obterTotais() {
-      const subtotalItens = itensOrcamento.reduce((acc, item) => acc + (item.preco * item.qtd), 0);
-      const taxaExtra = Number(document.getElementById('taxaExtra').value) || 0;
-      const bruto = subtotalItens + taxaExtra;
-      const descInput = Number(document.getElementById('descontoValor').value) || 0;
-      const desconto = tipoDesconto === 'PCT' ? bruto * (descInput / 100) : descInput;
-      const total = Math.max(0, bruto - desconto);
-      const entrada = Math.min(total, Math.max(0, Number(document.getElementById('entradaValor').value) || 0));
-      const restante = Math.max(0, total - entrada);
-      return { bruto, desconto, total, entrada, restante };
-    }
-
-    function calcularTotal() {
-      const { total } = obterTotais();
-      document.getElementById('valorTotal').textContent = formatarMoeda(total);
-    }
-
     function definirEntrada(modo) {
-      const { total } = obterTotais();
+      const total = obterTotalLiquido();
       const inputEntrada = document.getElementById('entradaValor');
-      if (modo === 'zero') inputEntrada.value = 0;
-      else if (modo === '30%') inputEntrada.value = (total * 0.3).toFixed(2);
-      else if (modo === 'metade') inputEntrada.value = (total * 0.5).toFixed(2);
-      else if (modo === 'total') inputEntrada.value = total.toFixed(2);
+      if (modo === 'zero') inputEntrada.value = '0';
+      if (modo === '30%') inputEntrada.value = (total * 0.3).toFixed(2);
+      if (modo === 'metade') inputEntrada.value = (total * 0.5).toFixed(2);
+      if (modo === 'total') inputEntrada.value = total.toFixed(2);
       calcularTotal();
     }
 
@@ -810,65 +678,104 @@
       document.getElementById('resumoFormaPagamento').textContent = document.getElementById('formaPagamento').value;
     }
 
+    function obterSubtotal() {
+      const itensTotal = itensOrcamento.reduce((acc, i) => acc + (i.valorUnit * i.qtd), 0);
+      const taxaExtra = parseFloat(document.getElementById('taxaExtra').value) || 0;
+      return itensTotal + taxaExtra;
+    }
+
+    function obterDesconto(subtotal) {
+      const descRaw = parseFloat(document.getElementById('descontoValor').value) || 0;
+      if (tipoDesconto === 'PCT') return Math.min(subtotal, subtotal * (descRaw / 100));
+      return Math.min(subtotal, descRaw);
+    }
+
+    function obterTotalLiquido() {
+      const subtotal = obterSubtotal();
+      return Math.max(0, subtotal - obterDesconto(subtotal));
+    }
+
+    function calcularTotal() {
+      const total = obterTotalLiquido();
+      document.getElementById('valorTotal').textContent = formatBRL(total);
+      atualizarFormaPagamento();
+    }
+
+    function emojiPorServico(nome) {
+      const t = String(nome || '').toLowerCase();
+      if (t.includes('visita') || t.includes('diagnóstico') || t.includes('medição')) return '🔎';
+      if (t.includes('hora') || t.includes('diária') || t.includes('plantão')) return '⏱️';
+      if (t.includes('plafon') || t.includes('spot') || t.includes('lustre') || t.includes('led') || t.includes('refletor') || t.includes('luminária') || t.includes('sensor') || t.includes('dimmer')) return '💡';
+      if (t.includes('tomada') || t.includes('interruptor') || t.includes('cabo guia')) return '🔌';
+      if (t.includes('chuveiro') || t.includes('resistência') || t.includes('boiler')) return '🚿';
+      if (t.includes('ar-condicionado') || t.includes('ar split') || t.includes('gás') || t.includes('ventilador')) return '❄️';
+      if (t.includes('cooktop') || t.includes('forno') || t.includes('exaustor') || t.includes('coifa')) return '🍳';
+      if (t.includes('disjuntor') || t.includes('dr') || t.includes('dps') || t.includes('qdc') || t.includes('padrão') || t.includes('aterramento') || t.includes('barramento')) return '⚡';
+      if (t.includes('câmera') || t.includes('cftv') || t.includes('dvr') || t.includes('interfone') || t.includes('fechadura') || t.includes('portão')) return '🛡️';
+      if (t.includes('curto') || t.includes('reforma') || t.includes('trt') || t.includes('art')) return '🛠️';
+      if (t.includes('material')) return '📦';
+      return '🔧';
+    }
+
     function enviarWhatsApp() {
       const cliente = document.getElementById('clienteNome').value.trim() || 'Cliente';
-      const telLimpo = document.getElementById('clienteTel').value.replace(/\D/g, '');
+      const tel = document.getElementById('clienteTel').value.replace(/\D/g, '');
+      const subtotal = obterSubtotal();
+      const desconto = obterDesconto(subtotal);
+      const total = Math.max(0, subtotal - desconto);
+      const entrada = parseFloat(document.getElementById('entradaValor').value) || 0;
+      const saldo = Math.max(0, total - entrada);
       const forma = document.getElementById('formaPagamento').value;
-      const { total, entrada, restante } = obterTotais();
 
-      const linhas = itensOrcamento.map(i => `• ${i.qtd}x ${i.nome} (${formatarMoeda(i.qtd * i.preco)})`).join('\n');
-      const msg = `*ERTEC SOLUÇÕES ELÉTRICAS*\nOrçamento para: *${cliente}*\n\n${linhas || 'Serviços a combinar'}\n\n*Total:* ${formatarMoeda(total)}\n*Pagamento:* ${forma}\n*Entrada:* ${formatarMoeda(entrada)}\n*Saldo:* ${formatarMoeda(restante)}`;
-      const url = telLimpo
-        ? `https://wa.me/55${telLimpo}?text=${encodeURIComponent(msg)}`
+      let msg = `⚡ *ERTEC SOLUÇÕES ELÉTRICAS*\n👤 Orçamento para: *${cliente}*\n\n🛠️ *Serviços:*\n`;
+      itensOrcamento.forEach(i => {
+        const icone = emojiPorServico(i.nome);
+        msg += `${icone} ${i.qtd}x ${i.nome} — *${formatBRL(i.valorUnit * i.qtd)}*\n`;
+      });
+
+      const taxa = parseFloat(document.getElementById('taxaExtra').value) || 0;
+      if (taxa > 0) msg += `📦 Materiais / Deslocamento — *${formatBRL(taxa)}*\n`;
+      if (desconto > 0) msg += `\n🏷️ Desconto: -${formatBRL(desconto)}`;
+      msg += `\n💰 *Total: ${formatBRL(total)}*`;
+      if (entrada > 0) msg += `\n💵 Entrada: ${formatBRL(entrada)} | Saldo: ${formatBRL(saldo)}`;
+      msg += `\n💳 Pagamento: ${forma}`;
+
+      const url = tel
+        ? `https://wa.me/55${tel}?text=${encodeURIComponent(msg)}`
         : `https://wa.me/?text=${encodeURIComponent(msg)}`;
       window.open(url, '_blank');
-    }
-
-    function abrirModoImpressao(htmlConteudo) {
-      document.getElementById('printArea').innerHTML = htmlConteudo;
-      document.body.classList.add('modo-impressao');
-      window.scrollTo(0, 0);
-      setTimeout(() => {
-        acionarImpressaoNativa();
-      }, 250);
-    }
-
-    function fecharModoImpressao() {
-      document.body.classList.remove('modo-impressao');
-    }
-
-    function acionarImpressaoNativa() {
-      try {
-        window.focus();
-        window.print();
-      } catch (e) {
-        alert('Use o menu Compartilhar do navegador e toque em Imprimir para salvar em PDF.');
-      }
     }
 
     function imprimirPDF() {
       const cliente = document.getElementById('clienteNome').value.trim() || 'Não informado';
       const tel = document.getElementById('clienteTel').value.trim() || 'Não informado';
+      const subtotal = obterSubtotal();
+      const desconto = obterDesconto(subtotal);
+      const total = Math.max(0, subtotal - desconto);
+      const entrada = parseFloat(document.getElementById('entradaValor').value) || 0;
+      const saldo = Math.max(0, total - entrada);
       const forma = document.getElementById('formaPagamento').value;
-      const { bruto, desconto, total, entrada, restante } = obterTotais();
-      const taxaExtra = Number(document.getElementById('taxaExtra').value) || 0;
+      const taxa = parseFloat(document.getElementById('taxaExtra').value) || 0;
 
-      const rows = itensOrcamento.map(item => `
+      let linhas = itensOrcamento.map(i => `
         <tr>
-          <td>${item.nome}</td>
-          <td class="col-center">${item.qtd}</td>
-          <td class="col-right">${formatarMoeda(item.preco)}</td>
-          <td class="col-right">${formatarMoeda(item.qtd * item.preco)}</td>
+          <td>${escapeHtml(i.nome)}</td>
+          <td class="col-center">${i.qtd}</td>
+          <td class="col-right">${formatBRL(i.valorUnit)}</td>
+          <td class="col-right">${formatBRL(i.valorUnit * i.qtd)}</td>
         </tr>
       `).join('');
 
-      const html = `
+      if (taxa > 0) {
+        linhas += `<tr><td>Taxa de Materiais Extras / Deslocamento</td><td class="col-center">1</td><td class="col-right">${formatBRL(taxa)}</td><td class="col-right">${formatBRL(taxa)}</td></tr>`;
+      }
+
+      document.getElementById('printContent').innerHTML = `
         <div class="pdf-header">
           <div class="pdf-info">
-            <p><strong>Cliente:</strong> ${cliente}</p>
-            <p><strong>Telefone/WhatsApp:</strong> ${tel}</p>
+            <p><strong>Cliente:</strong> ${escapeHtml(cliente)}</p>
+            <p><strong>WhatsApp:</strong> ${escapeHtml(tel)}</p>
             <p><strong>Data:</strong> ${new Date().toLocaleDateString('pt-BR')}</p>
-            <p><strong>Pagamento:</strong> ${forma}</p>
           </div>
           <div class="pdf-brand">
             <h2>ERTEC SOLUÇÕES ELÉTRICAS</h2>
@@ -878,167 +785,168 @@
         <div class="pdf-title">ORÇAMENTO DE SERVIÇOS</div>
         <table class="pdf-table">
           <thead>
-            <tr>
-              <th>Descrição</th>
-              <th class="col-center">Qtd</th>
-              <th class="col-right">Unit.</th>
-              <th class="col-right">Subtotal</th>
-            </tr>
+            <tr><th>Serviço</th><th class="col-center">Qtd</th><th class="col-right">Unit.</th><th class="col-right">Subtotal</th></tr>
           </thead>
-          <tbody>
-            ${rows || '<tr><td colspan="4">Nenhum item adicionado.</td></tr>'}
-            ${taxaExtra > 0 ? `<tr><td colspan="3">Materiais Extras / Deslocamento</td><td class="col-right">${formatarMoeda(taxaExtra)}</td></tr>` : ''}
-          </tbody>
+          <tbody>${linhas || '<tr><td colspan="4" class="col-center">Nenhum item adicionado</td></tr>'}</tbody>
         </table>
         <div class="pdf-total">
-          <div>Subtotal: ${formatarMoeda(bruto)}</div>
-          <div>Desconto: -${formatarMoeda(desconto)}</div>
-          <div>Total Final: ${formatarMoeda(total)}</div>
-          <div>Entrada: ${formatarMoeda(entrada)} | Restante: ${formatarMoeda(restante)}</div>
+          ${desconto > 0 ? `<div>Desconto: -${formatBRL(desconto)}</div>` : ''}
+          <div>Total Estimado: ${formatBRL(total)}</div>
+          ${entrada > 0 ? `<div style="font-size:0.88rem; font-weight:600;">Entrada: ${formatBRL(entrada)} | Restante: ${formatBRL(saldo)}</div>` : ''}
+          <div style="font-size:0.85rem; font-weight:500;">Pagamento: ${escapeHtml(forma)}</div>
         </div>
         <div class="pdf-terms">
           <h4>Observações e Condições</h4>
           <ul>
             <li>Orçamento válido por 10 dias corridos.</li>
-            <li>Materiais específicos ou alterações no escopo durante a execução serão informados previamente.</li>
+            <li>Materiais específicos fora do escopo seguem conforme nota ou lista acordada.</li>
           </ul>
         </div>
-        <div class="pdf-footer">ERTEC Soluções Elétricas — Erick Hergesel</div>
+        <div class="pdf-footer">ERTEC Soluções Elétricas • Elétrica, Climatização &amp; Segurança Eletrônica</div>
       `;
-      abrirModoImpressao(html);
+
+      document.body.classList.add('modo-impressao');
+      window.scrollTo(0, 0);
     }
 
     function adicionarCircuito() {
-      const num = document.getElementById('eqNum').value.trim() || `C${circuitosQuadro.length + 1}`;
+      const num = document.getElementById('eqNum').value.trim() || `C${circuitosQDC.length + 1}`;
       const poles = document.getElementById('eqPoles').value;
       const [icon, color] = document.getElementById('eqIcon').value.split('|');
-      const amp = document.getElementById('eqAmp').value.trim() || '-';
+      const amp = document.getElementById('eqAmp').value.trim() || '—';
       const nome = document.getElementById('eqNome').value.trim() || 'Circuito';
 
-      circuitosQuadro.push({ num, poles, icon, color, amp, nome });
-      localStorage.setItem(STORAGE_KEYS.circuitos, JSON.stringify(circuitosQuadro));
+      circuitosQDC.push({ num, poles, icon, color, amp, nome });
+      localStorage.setItem(STORAGE_KEYS.circuitos, JSON.stringify(circuitosQDC));
       document.getElementById('eqNum').value = '';
-      document.getElementById('eqAmp').value = '';
       document.getElementById('eqNome').value = '';
-      renderizarEtiquetas();
+      renderizarCircuitos();
     }
 
-    function removerCircuito(index) {
-      circuitosQuadro.splice(index, 1);
-      localStorage.setItem(STORAGE_KEYS.circuitos, JSON.stringify(circuitosQuadro));
-      renderizarEtiquetas();
+    function removerCircuito(idx) {
+      circuitosQDC.splice(idx, 1);
+      localStorage.setItem(STORAGE_KEYS.circuitos, JSON.stringify(circuitosQDC));
+      renderizarCircuitos();
     }
 
-    function renderizarEtiquetas() {
+    function renderizarCircuitos() {
       const container = document.getElementById('containerEtiquetas');
-      container.innerHTML = circuitosQuadro.map((c, idx) => `
-        <div class="tag-disjuntor ${c.poles}" style="border-top-color:${c.color}">
+      container.innerHTML = '';
+      circuitosQDC.forEach((c, idx) => {
+        const div = document.createElement('div');
+        div.className = `tag-disjuntor ${c.poles}`;
+        div.style.borderTopColor = c.color;
+        div.innerHTML = `
           <button type="button" class="tag-del" onclick="removerCircuito(${idx})">×</button>
-          <span class="tag-num">${c.num}</span>
+          <span class="tag-num">${escapeHtml(c.num)}</span>
           <span class="tag-icon">${c.icon}</span>
-          <span class="tag-nome">${c.nome}</span>
-          <span class="tag-amp">${c.amp}</span>
-        </div>
-      `).join('');
+          <span class="tag-nome">${escapeHtml(c.nome)}</span>
+          <span class="tag-amp">${escapeHtml(c.amp)}</span>
+        `;
+        container.appendChild(div);
+      });
     }
 
     function imprimirEtiquetasPDF() {
-      const tagsHtml = circuitosQuadro.map(c => `
-        <div class="print-tag-item ${c.poles}" style="border-top-color:${c.color}">
-          <div style="font-size:0.65rem;font-weight:bold;">${c.num}</div>
-          <div style="font-size:0.68rem;font-weight:bold;">${c.nome}</div>
-          <div style="font-size:0.62rem;">${c.amp}</div>
+      const tagsHtml = circuitosQDC.map(c => `
+        <div class="print-tag-item ${c.poles}" style="border-top-color:${c.color};">
+          <div style="font-size:0.65rem; font-weight:bold;">${escapeHtml(c.num)}</div>
+          <div style="font-size:0.9rem;">${c.icon}</div>
+          <div style="font-size:0.62rem; font-weight:bold; line-height:1.1;">${escapeHtml(c.nome)}</div>
+          <div style="font-size:0.58rem;">${escapeHtml(c.amp)}</div>
         </div>
       `).join('');
 
-      const rowsHtml = circuitosQuadro.map(c => `
-        <tr>
-          <td>${c.num}</td>
-          <td>${c.nome}</td>
-          <td>${c.poles.toUpperCase()}</td>
-          <td>${c.amp}</td>
-        </tr>
+      const rowsHtml = circuitosQDC.map(c => `
+        <tr><td>${escapeHtml(c.num)}</td><td>${c.icon} ${escapeHtml(c.nome)}</td><td>${c.poles.toUpperCase()}</td><td>${escapeHtml(c.amp)}</td></tr>
       `).join('');
 
-      const html = `
-        <div class="pdf-title">IDENTIFICAÇÃO DE QUADRO DE DISTRIBUIÇÃO (QDC)</div>
-        <div class="print-tags-container">${tagsHtml || '<p>Nenhuma etiqueta cadastrada.</p>'}</div>
+      document.getElementById('printContent').innerHTML = `
+        <div class="pdf-title">ETIQUETAS E QUADRO DE CARGAS (QDC)</div>
+        <div class="print-tags-container">${tagsHtml || '<p>Nenhum circuito cadastrado.</p>'}</div>
         <table class="pdf-table">
-          <thead>
-            <tr><th>Circuito</th><th>Descrição</th><th>Pólos</th><th>Corrente</th></tr>
-          </thead>
+          <thead><tr><th>Circuito</th><th>Descrição</th><th>Pólos</th><th>Corrente</th></tr></thead>
           <tbody>${rowsHtml}</tbody>
         </table>
       `;
-      abrirModoImpressao(html);
+
+      document.body.classList.add('modo-impressao');
+      window.scrollTo(0, 0);
     }
 
-    function salvarVisita() {
-      const cliente = document.getElementById('vCliente').value.trim();
+    function adicionarVisita() {
+      const cliente = document.getElementById('visitaCliente').value.trim();
+      const data = document.getElementById('visitaData').value;
+      const hora = document.getElementById('visitaHora').value;
+      const obs = document.getElementById('visitaObs').value.trim();
       if (!cliente) {
-        alert('Informe o nome do cliente para agendar a visita.');
+        alert('Informe o cliente ou local da visita.');
         return;
       }
-      visitasAgendadas.push({
-        cliente,
-        tel: document.getElementById('vTel').value.trim(),
-        data: document.getElementById('vData').value,
-        hora: document.getElementById('vHora').value,
-        endereco: document.getElementById('vEndereco').value.trim(),
-        tipo: document.getElementById('vTipo').value,
-        obs: document.getElementById('vObs').value.trim()
-      });
+      visitasAgendadas.push({ cliente, data, hora, obs });
       localStorage.setItem(STORAGE_KEYS.visitas, JSON.stringify(visitasAgendadas));
+      document.getElementById('visitaCliente').value = '';
+      document.getElementById('visitaObs').value = '';
       renderizarVisitas();
     }
 
-    function removerVisita(index) {
-      visitasAgendadas.splice(index, 1);
+    function removerVisita(idx) {
+      visitasAgendadas.splice(idx, 1);
       localStorage.setItem(STORAGE_KEYS.visitas, JSON.stringify(visitasAgendadas));
       renderizarVisitas();
     }
 
     function renderizarVisitas() {
       const ul = document.getElementById('listaVisitas');
-      ul.innerHTML = visitasAgendadas.map((v, idx) => `
-        <li>
+      ul.innerHTML = '';
+      visitasAgendadas.forEach((v, idx) => {
+        const li = document.createElement('li');
+        li.innerHTML = `
           <div class="item-info">
-            <span class="item-title">${v.cliente} — ${v.tipo}</span>
-            <span class="item-sub">${v.data || 'Data a definir'} ${v.hora || ''} | ${v.endereco || 'Endereço não informado'}</span>
-            ${v.obs ? `<span class="item-sub">${v.obs}</span>` : ''}
+            <span class="item-title">${escapeHtml(v.cliente)}</span>
+            <span class="item-sub">${v.data || 'Sem data'} ${v.hora || ''} — ${escapeHtml(v.obs || '')}</span>
           </div>
           <button type="button" class="remove-btn" onclick="removerVisita(${idx})">×</button>
-        </li>
-      `).join('');
+        `;
+        ul.appendChild(li);
+      });
     }
 
-    function calcularBTUs() {
-      const comp = Math.max(0, Number(document.getElementById('arComp').value) || 0);
-      const larg = Math.max(0, Number(document.getElementById('arLarg').value) || 0);
-      const fatorSol = Number(document.getElementById('arSol').value) || 600;
-      const pessoas = Math.max(0, Number(document.getElementById('arPessoas').value) || 0);
-      const eletro = Math.max(0, Number(document.getElementById('arEletro').value) || 0);
+    function calcularBTU() {
+      const area = Math.max(1, parseFloat(document.getElementById('arArea').value) || 0);
+      const pessoas = Math.max(1, parseFloat(document.getElementById('arPessoas').value) || 0);
+      const fatorSol = parseFloat(document.getElementById('arSol').value) || 600;
+      const btu = (area * fatorSol) + Math.max(0, pessoas - 1) * 600;
 
-      const area = comp * larg;
-      const pessoasExtra = Math.max(0, pessoas - 1) * 600;
-      const eletroExtra = eletro * 600;
-      const cargaTotal = (area * fatorSol) + pessoasExtra + eletroExtra;
-
-      const opcoes = [9000, 12000, 18000, 24000, 30000];
-      const recomendado = opcoes.find(b => b >= cargaTotal) || 36000;
-
-      document.getElementById('resultadoBTU').innerHTML = `
-        <div class="result-row"><span>Área do Ambiente:</span><span class="val">${area.toFixed(1)} m²</span></div>
-        <div class="result-row"><span>Carga Térmica Calculada:</span><span class="val">${Math.round(cargaTotal).toLocaleString('pt-BR')} BTU/h</span></div>
-        <div class="result-row"><span>Capacidade Comercial Sugerida:</span><span class="val">${recomendado.toLocaleString('pt-BR')} BTU/h</span></div>
-      `;
+      document.getElementById('arResultadoBTU').textContent = `${btu.toLocaleString('pt-BR')} BTU/h`;
+      if (btu <= 12500) {
+        document.getElementById('arModelo').textContent = '9.000 a 12.000 BTU';
+        document.getElementById('arDisjuntor').textContent = 'Cabo 2,5 mm² / Bipolar 16A–20A';
+      } else if (btu <= 19000) {
+        document.getElementById('arModelo').textContent = '18.000 BTU';
+        document.getElementById('arDisjuntor').textContent = 'Cabo 2,5 mm² / Bipolar 20A';
+      } else if (btu <= 26000) {
+        document.getElementById('arModelo').textContent = '24.000 BTU';
+        document.getElementById('arDisjuntor').textContent = 'Cabo 4,0 mm² / Bipolar 25A–32A';
+      } else {
+        document.getElementById('arModelo').textContent = '30.000 BTU ou superior';
+        document.getElementById('arDisjuntor').textContent = 'Cabo 4,0 mm²+ / Verificar projeto';
+      }
     }
 
-    renderizarItens();
-    renderizarEtiquetas();
-    renderizarVisitas();
-    calcularTotal();
-    calcularBTUs();
+    function fecharImpressao() {
+      document.body.classList.remove('modo-impressao');
+    }
+
+    function formatBRL(v) {
+      return (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
   </script>
 </body>
 </html>
