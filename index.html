@@ -46,6 +46,7 @@
     .field-row .field { flex: 1; }
 
     .btn-add { background: var(--primary); color: #fff; border: none; padding: 12px; border-radius: 8px; width: 100%; font-weight: bold; cursor: pointer; font-size: 0.95rem; margin-top: 5px; }
+    .btn-clear { background: #f1f5f9; color: #b91c1c; border: 1px solid #fecaca; padding: 9px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.82rem; margin-top: 8px; width: 100%; }
     
     .item-list { list-style: none; margin-top: 12px; }
     .item-list li { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #eee; background: #fafafa; border-radius: 6px; margin-bottom: 6px; }
@@ -269,7 +270,7 @@
             <option value="Instalação de Perfilado ou Eletrocalha Metálica (Por metro)|85">Instalação de Perfilado / Eletrocalha (Por metro) - R$ 85,00</option>
             <option value="Fixação de Eletroduto Aparente (Por metro)|60">Fixação de Eletroduto Aparente (Por metro) - R$ 60,00</option>
             <option value="Instalação de Caixa de Passagem em Alvenaria|130">Instalação de Caixa de Passagem em Alvenaria - R$ 130,00</option>
-            <option value="Instalação de Hastes de Aterramento com Caixa de Inspeção|750">Instalação de Hastes de Aterramento - R$ 250,00</option>
+            <option value="Instalação de Hastes de Aterramento com Caixa de Inspeção|750">Instalação de Hastes de Aterramento - R$ 750,00</option>
             <option value="Montagem e Instalação de Padrão de Entrada Monofásico|1200">Montagem de Padrão de Entrada (Monofásico) - R$ 1.200,00</option>
             <option value="Montagem e Instalação de Padrão de Entrada Bifásico / Trifásico|1850">Montagem de Padrão de Entrada (Bi/Trifásico) - R$ 1.850,00</option>
           </optgroup>
@@ -321,6 +322,7 @@
       <button type="button" class="btn-add" onclick="adicionarItem()">+ Adicionar Serviço ao Orçamento</button>
 
       <ul class="item-list" id="listaItens"></ul>
+      <button type="button" class="btn-clear" onclick="limparOrcamento()">🗑️ Limpar Orçamento (Novo Cliente)</button>
 
       <div class="field" style="margin-top: 15px;">
         <label>Taxa de Materiais Extras / Deslocamento (R$):</label>
@@ -541,13 +543,16 @@
       visitas: 'ertec_visitas_v1'
     };
 
-    let itensOrcamento = JSON.parse(localStorage.getItem(STORAGE_KEYS.itens) || '[]');
+    // Orçamento sempre começa vazio ao atualizar ou reabrir a página
+    let itensOrcamento = [];
     let circuitosQDC = JSON.parse(localStorage.getItem(STORAGE_KEYS.circuitos) || '[]');
     let visitasAgendadas = JSON.parse(localStorage.getItem(STORAGE_KEYS.visitas) || '[]');
     let tipoDesconto = 'RS';
     let opcoesOriginaisSelect = [];
 
     document.addEventListener('DOMContentLoaded', () => {
+      localStorage.removeItem(STORAGE_KEYS.itens);
+
       const select = document.getElementById('servicoSelect');
       opcoesOriginaisSelect = Array.from(select.querySelectorAll('optgroup')).map(group => ({
         label: group.label,
@@ -557,10 +562,9 @@
         }))
       }));
 
-      renderizarItens();
+      resetarCamposOrcamento();
       renderizarCircuitos();
       renderizarVisitas();
-      calcularTotal();
       calcularBTU();
     });
 
@@ -628,16 +632,39 @@
       }
 
       itensOrcamento.push({ nome, valorUnit, qtd });
-      localStorage.setItem(STORAGE_KEYS.itens, JSON.stringify(itensOrcamento));
       renderizarItens();
       calcularTotal();
     }
 
     function removerItem(idx) {
       itensOrcamento.splice(idx, 1);
-      localStorage.setItem(STORAGE_KEYS.itens, JSON.stringify(itensOrcamento));
       renderizarItens();
       calcularTotal();
+    }
+
+    function resetarCamposOrcamento() {
+      itensOrcamento = [];
+      localStorage.removeItem(STORAGE_KEYS.itens);
+      document.getElementById('clienteNome').value = '';
+      document.getElementById('clienteTel').value = '';
+      document.getElementById('buscaServico').value = '';
+      document.getElementById('servicoSelect').value = '';
+      document.getElementById('campoCustomBox').style.display = 'none';
+      document.getElementById('taxaExtra').value = '0';
+      document.getElementById('descontoValor').value = '0';
+      document.getElementById('entradaValor').value = '0';
+      document.getElementById('servicoQtd').value = '1';
+      document.getElementById('customNome').value = '';
+      document.getElementById('customValor').value = '0.00';
+      document.getElementById('formaPagamento').value = 'PIX à vista';
+      selecionarTipoDesconto('RS');
+      renderizarItens();
+      calcularTotal();
+    }
+
+    function limparOrcamento() {
+      if (!confirm('Limpar todos os itens, dados do cliente e valores deste orçamento?')) return;
+      resetarCamposOrcamento();
     }
 
     function renderizarItens() {
@@ -727,226 +754,19 @@
       const saldo = Math.max(0, total - entrada);
       const forma = document.getElementById('formaPagamento').value;
 
-      let msg = `⚡ *ERTEC SOLUÇÕES ELÉTRICAS*\n👤 Orçamento para: *${cliente}*\n\n🛠️ *Serviços:*\n`;
+      const hoje = new Date();
+      const dataBR = hoje.toLocaleDateString('pt-BR');
+      const codOrc = `ORC-${hoje.getFullYear()}${String(hoje.getMonth() + 1).padStart(2, '0')}${String(hoje.getDate()).padStart(2, '0')}`;
+
+      let msg = `⚡ *ERTEC SOLUÇÕES ELÉTRICAS*\n`;
+      msg += `👤 Cliente: *${cliente}*\n`;
+      msg += `📄 Ref.: *${codOrc}* \vert{} 📅 ${dataBR}\n\n`;
+      msg += `🛠️ *Serviços:*\n`;
+
       itensOrcamento.forEach(i => {
         const icone = emojiPorServico(i.nome);
-        msg += `${icone} ${i.qtd}x ${i.nome} — *${formatBRL(i.valorUnit * i.qtd)}*\n`;
+        msg += `${icone}${i.qtd}x ${i.nome} — *${formatBRL(i.valorUnit * i.qtd)}*\n`;
       });
 
       const taxa = parseFloat(document.getElementById('taxaExtra').value) || 0;
-      if (taxa > 0) msg += `📦 Materiais / Deslocamento — *${formatBRL(taxa)}*\n`;
-      if (desconto > 0) msg += `\n🏷️ Desconto: -${formatBRL(desconto)}`;
-      msg += `\n💰 *Total: ${formatBRL(total)}*`;
-      if (entrada > 0) msg += `\n💵 Entrada: ${formatBRL(entrada)} | Saldo: ${formatBRL(saldo)}`;
-      msg += `\n💳 Pagamento: ${forma}`;
-
-      const url = tel
-        ? `https://wa.me/55${tel}?text=${encodeURIComponent(msg)}`
-        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-      window.open(url, '_blank');
-    }
-
-    function imprimirPDF() {
-      const cliente = document.getElementById('clienteNome').value.trim() || 'Não informado';
-      const tel = document.getElementById('clienteTel').value.trim() || 'Não informado';
-      const subtotal = obterSubtotal();
-      const desconto = obterDesconto(subtotal);
-      const total = Math.max(0, subtotal - desconto);
-      const entrada = parseFloat(document.getElementById('entradaValor').value) || 0;
-      const saldo = Math.max(0, total - entrada);
-      const forma = document.getElementById('formaPagamento').value;
-      const taxa = parseFloat(document.getElementById('taxaExtra').value) || 0;
-
-      let linhas = itensOrcamento.map(i => `
-        <tr>
-          <td>${escapeHtml(i.nome)}</td>
-          <td class="col-center">${i.qtd}</td>
-          <td class="col-right">${formatBRL(i.valorUnit)}</td>
-          <td class="col-right">${formatBRL(i.valorUnit * i.qtd)}</td>
-        </tr>
-      `).join('');
-
-      if (taxa > 0) {
-        linhas += `<tr><td>Taxa de Materiais Extras / Deslocamento</td><td class="col-center">1</td><td class="col-right">${formatBRL(taxa)}</td><td class="col-right">${formatBRL(taxa)}</td></tr>`;
-      }
-
-      document.getElementById('printContent').innerHTML = `
-        <div class="pdf-header">
-          <div class="pdf-info">
-            <p><strong>Cliente:</strong> ${escapeHtml(cliente)}</p>
-            <p><strong>WhatsApp:</strong> ${escapeHtml(tel)}</p>
-            <p><strong>Data:</strong> ${new Date().toLocaleDateString('pt-BR')}</p>
-          </div>
-          <div class="pdf-brand">
-            <h2>ERTEC SOLUÇÕES ELÉTRICAS</h2>
-            <p>Erick Hergesel</p>
-          </div>
-        </div>
-        <div class="pdf-title">ORÇAMENTO DE SERVIÇOS</div>
-        <table class="pdf-table">
-          <thead>
-            <tr><th>Serviço</th><th class="col-center">Qtd</th><th class="col-right">Unit.</th><th class="col-right">Subtotal</th></tr>
-          </thead>
-          <tbody>${linhas || '<tr><td colspan="4" class="col-center">Nenhum item adicionado</td></tr>'}</tbody>
-        </table>
-        <div class="pdf-total">
-          ${desconto > 0 ? `<div>Desconto: -${formatBRL(desconto)}</div>` : ''}
-          <div>Total Estimado: ${formatBRL(total)}</div>
-          ${entrada > 0 ? `<div style="font-size:0.88rem; font-weight:600;">Entrada: ${formatBRL(entrada)} | Restante: ${formatBRL(saldo)}</div>` : ''}
-          <div style="font-size:0.85rem; font-weight:500;">Pagamento: ${escapeHtml(forma)}</div>
-        </div>
-        <div class="pdf-terms">
-          <h4>Observações e Condições</h4>
-          <ul>
-            <li>Orçamento válido por 10 dias corridos.</li>
-            <li>Materiais específicos fora do escopo seguem conforme nota ou lista acordada.</li>
-          </ul>
-        </div>
-        <div class="pdf-footer">ERTEC Soluções Elétricas • Elétrica, Climatização &amp; Segurança Eletrônica</div>
-      `;
-
-      document.body.classList.add('modo-impressao');
-      window.scrollTo(0, 0);
-    }
-
-    function adicionarCircuito() {
-      const num = document.getElementById('eqNum').value.trim() || `C${circuitosQDC.length + 1}`;
-      const poles = document.getElementById('eqPoles').value;
-      const [icon, color] = document.getElementById('eqIcon').value.split('|');
-      const amp = document.getElementById('eqAmp').value.trim() || '—';
-      const nome = document.getElementById('eqNome').value.trim() || 'Circuito';
-
-      circuitosQDC.push({ num, poles, icon, color, amp, nome });
-      localStorage.setItem(STORAGE_KEYS.circuitos, JSON.stringify(circuitosQDC));
-      document.getElementById('eqNum').value = '';
-      document.getElementById('eqNome').value = '';
-      renderizarCircuitos();
-    }
-
-    function removerCircuito(idx) {
-      circuitosQDC.splice(idx, 1);
-      localStorage.setItem(STORAGE_KEYS.circuitos, JSON.stringify(circuitosQDC));
-      renderizarCircuitos();
-    }
-
-    function renderizarCircuitos() {
-      const container = document.getElementById('containerEtiquetas');
-      container.innerHTML = '';
-      circuitosQDC.forEach((c, idx) => {
-        const div = document.createElement('div');
-        div.className = `tag-disjuntor ${c.poles}`;
-        div.style.borderTopColor = c.color;
-        div.innerHTML = `
-          <button type="button" class="tag-del" onclick="removerCircuito(${idx})">×</button>
-          <span class="tag-num">${escapeHtml(c.num)}</span>
-          <span class="tag-icon">${c.icon}</span>
-          <span class="tag-nome">${escapeHtml(c.nome)}</span>
-          <span class="tag-amp">${escapeHtml(c.amp)}</span>
-        `;
-        container.appendChild(div);
-      });
-    }
-
-    function imprimirEtiquetasPDF() {
-      const tagsHtml = circuitosQDC.map(c => `
-        <div class="print-tag-item ${c.poles}" style="border-top-color:${c.color};">
-          <div style="font-size:0.65rem; font-weight:bold;">${escapeHtml(c.num)}</div>
-          <div style="font-size:0.9rem;">${c.icon}</div>
-          <div style="font-size:0.62rem; font-weight:bold; line-height:1.1;">${escapeHtml(c.nome)}</div>
-          <div style="font-size:0.58rem;">${escapeHtml(c.amp)}</div>
-        </div>
-      `).join('');
-
-      const rowsHtml = circuitosQDC.map(c => `
-        <tr><td>${escapeHtml(c.num)}</td><td>${c.icon} ${escapeHtml(c.nome)}</td><td>${c.poles.toUpperCase()}</td><td>${escapeHtml(c.amp)}</td></tr>
-      `).join('');
-
-      document.getElementById('printContent').innerHTML = `
-        <div class="pdf-title">ETIQUETAS E QUADRO DE CARGAS (QDC)</div>
-        <div class="print-tags-container">${tagsHtml || '<p>Nenhum circuito cadastrado.</p>'}</div>
-        <table class="pdf-table">
-          <thead><tr><th>Circuito</th><th>Descrição</th><th>Pólos</th><th>Corrente</th></tr></thead>
-          <tbody>${rowsHtml}</tbody>
-        </table>
-      `;
-
-      document.body.classList.add('modo-impressao');
-      window.scrollTo(0, 0);
-    }
-
-    function adicionarVisita() {
-      const cliente = document.getElementById('visitaCliente').value.trim();
-      const data = document.getElementById('visitaData').value;
-      const hora = document.getElementById('visitaHora').value;
-      const obs = document.getElementById('visitaObs').value.trim();
-      if (!cliente) {
-        alert('Informe o cliente ou local da visita.');
-        return;
-      }
-      visitasAgendadas.push({ cliente, data, hora, obs });
-      localStorage.setItem(STORAGE_KEYS.visitas, JSON.stringify(visitasAgendadas));
-      document.getElementById('visitaCliente').value = '';
-      document.getElementById('visitaObs').value = '';
-      renderizarVisitas();
-    }
-
-    function removerVisita(idx) {
-      visitasAgendadas.splice(idx, 1);
-      localStorage.setItem(STORAGE_KEYS.visitas, JSON.stringify(visitasAgendadas));
-      renderizarVisitas();
-    }
-
-    function renderizarVisitas() {
-      const ul = document.getElementById('listaVisitas');
-      ul.innerHTML = '';
-      visitasAgendadas.forEach((v, idx) => {
-        const li = document.createElement('li');
-        li.innerHTML = `
-          <div class="item-info">
-            <span class="item-title">${escapeHtml(v.cliente)}</span>
-            <span class="item-sub">${v.data || 'Sem data'} ${v.hora || ''} — ${escapeHtml(v.obs || '')}</span>
-          </div>
-          <button type="button" class="remove-btn" onclick="removerVisita(${idx})">×</button>
-        `;
-        ul.appendChild(li);
-      });
-    }
-
-    function calcularBTU() {
-      const area = Math.max(1, parseFloat(document.getElementById('arArea').value) || 0);
-      const pessoas = Math.max(1, parseFloat(document.getElementById('arPessoas').value) || 0);
-      const fatorSol = parseFloat(document.getElementById('arSol').value) || 600;
-      const btu = (area * fatorSol) + Math.max(0, pessoas - 1) * 600;
-
-      document.getElementById('arResultadoBTU').textContent = `${btu.toLocaleString('pt-BR')} BTU/h`;
-      if (btu <= 12500) {
-        document.getElementById('arModelo').textContent = '9.000 a 12.000 BTU';
-        document.getElementById('arDisjuntor').textContent = 'Cabo 2,5 mm² / Bipolar 16A–20A';
-      } else if (btu <= 19000) {
-        document.getElementById('arModelo').textContent = '18.000 BTU';
-        document.getElementById('arDisjuntor').textContent = 'Cabo 2,5 mm² / Bipolar 20A';
-      } else if (btu <= 26000) {
-        document.getElementById('arModelo').textContent = '24.000 BTU';
-        document.getElementById('arDisjuntor').textContent = 'Cabo 4,0 mm² / Bipolar 25A–32A';
-      } else {
-        document.getElementById('arModelo').textContent = '30.000 BTU ou superior';
-        document.getElementById('arDisjuntor').textContent = 'Cabo 4,0 mm²+ / Verificar projeto';
-      }
-    }
-
-    function fecharImpressao() {
-      document.body.classList.remove('modo-impressao');
-    }
-
-    function formatBRL(v) {
-      return (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-  </script>
-</body>
-</html>
+      if (taxa > 0) msg += `📦 Materiais
