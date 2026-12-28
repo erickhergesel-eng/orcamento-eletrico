@@ -128,7 +128,9 @@
 
     .pdf-title { background: #1b365d; color: #fff; text-align: center; padding: 6px; font-weight: bold; font-size: 0.95rem; letter-spacing: 1px; margin-bottom: 15px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
-    .pdf-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+    .pdf-section-title { font-size: 0.85rem; font-weight: 700; color: #1b365d; margin: 12px 0 6px; text-transform: uppercase; }
+
+    .pdf-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
     .pdf-table th { background: #f1f5f9; color: #1b365d; border-bottom: 2px solid #cbd5e1; padding: 8px; font-size: 0.8rem; text-align: left; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .pdf-table td { border-bottom: 1px solid #e2e8f0; padding: 8px; font-size: 0.85rem; }
     .pdf-table .col-center { text-align: center; }
@@ -306,7 +308,7 @@
       <div id="campoCustomBox" style="display: none; background: #f1f5f9; padding: 10px; border-radius: 8px; margin-bottom: 12px;">
         <div class="field">
           <label>Descrição do Item Extra:</label>
-          <input type="text" id="customNome" placeholder="Ex: Mão de Obra Troca de Disjuntor Geral">
+          <input type="text" id="customNome" placeholder="Ex: Cabo Flexível 2,5mm ou Mão de Obra Extra">
         </div>
         <div class="field">
           <label>Valor Unitário (R$):</label>
@@ -642,9 +644,11 @@
 
       let nome = '';
       let valorUnit = 0;
+      let tipo = 'servico';
 
       if (val.startsWith('CUSTOM_')) {
-        nome = document.getElementById('customNome').value.trim() || (val.startsWith('CUSTOM_OBRA') ? 'Mão de Obra Extra' : 'Material Extra');
+        tipo = val.startsWith('CUSTOM_MAT') ? 'material' : 'servico';
+        nome = document.getElementById('customNome').value.trim() || (tipo === 'material' ? 'Material Extra' : 'Mão de Obra Extra');
         valorUnit = parseFloat(document.getElementById('customValor').value) || 0;
       } else {
         const partes = val.split('|');
@@ -652,7 +656,7 @@
         valorUnit = parseFloat(partes[1]) || 0;
       }
 
-      itensOrcamento.push({ nome, valorUnit, qtd });
+      itensOrcamento.push({ nome, valorUnit, qtd, tipo });
       document.getElementById('servicoQtd').value = '1';
       if (val.startsWith('CUSTOM_')) {
         document.getElementById('customNome').value = '';
@@ -698,11 +702,12 @@
       ul.innerHTML = '';
       itensOrcamento.forEach((item, idx) => {
         const subtotal = item.valorUnit * item.qtd;
+        const badge = item.tipo === 'material' ? '📦 Material' : '🛠️ Serviço';
         const li = document.createElement('li');
         li.innerHTML = `
           <div class="item-info">
             <span class="item-title">${escapeHtml(item.nome)}</span>
-            <span class="item-sub">${item.qtd}x ${formatBRL(item.valorUnit)} = <strong>${formatBRL(subtotal)}</strong></span>
+            <span class="item-sub">${badge} • ${item.qtd}x ${formatBRL(item.valorUnit)} = <strong>${formatBRL(subtotal)}</strong></span>
           </div>
           <button type="button" class="remove-btn" onclick="removerItem(${idx})" title="Remover">×</button>
         `;
@@ -779,6 +784,10 @@
       const entrada = parseFloat(document.getElementById('entradaValor').value) || 0;
       const saldo = Math.max(0, total - entrada);
       const forma = document.getElementById('formaPagamento').value;
+      const taxa = parseFloat(document.getElementById('taxaExtra').value) || 0;
+
+      const servicos = itensOrcamento.filter(i => i.tipo !== 'material');
+      const materiais = itensOrcamento.filter(i => i.tipo === 'material');
 
       const hoje = new Date();
       const dataBR = hoje.toLocaleDateString('pt-BR');
@@ -786,16 +795,27 @@
 
       let msg = `⚡ *ERTEC SOLUÇÕES ELÉTRICAS*\n`;
       msg += `👤 Cliente: *${cliente}*\n`;
-      msg += `📄 Ref.: *${codOrc}* | 📅 ${dataBR}\n\n`;
-      msg += `🛠️ *Serviços:*\n`;
+      msg += `📄 Ref.: *${codOrc}* | 📅 ${dataBR}\n`;
 
-      itensOrcamento.forEach(i => {
-        const icone = emojiPorServico(i.nome);
-        msg += `${icone} ${i.qtd}x ${i.nome} — *${formatBRL(i.valorUnit * i.qtd)}*\n`;
-      });
+      if (servicos.length > 0) {
+        msg += `\n🛠️ *Serviços:*\n`;
+        servicos.forEach(i => {
+          const icone = emojiPorServico(i.nome);
+          msg += `${icone} ${i.qtd}x ${i.nome} — *${formatBRL(i.valorUnit * i.qtd)}*\n`;
+        });
+      }
 
-      const taxa = parseFloat(document.getElementById('taxaExtra').value) || 0;
-      if (taxa > 0) msg += `📦 Materiais / Deslocamento — *${formatBRL(taxa)}*\n`;
+      const temMaterialIncluso = materiais.length > 0 || taxa > 0;
+      if (temMaterialIncluso) {
+        msg += `\n📦 *Materiais:*\n`;
+        materiais.forEach(i => {
+          msg += `• ${i.qtd}x ${i.nome} — *${formatBRL(i.valorUnit * i.qtd)}*\n`;
+        });
+        if (taxa > 0) {
+          msg += `• Materiais / Deslocamento — *${formatBRL(taxa)}*\n`;
+        }
+      }
+
       if (desconto > 0) msg += `\n🏷️ Desconto: -${formatBRL(desconto)}`;
       msg += `\n💰 *Total: ${formatBRL(total)}*`;
       if (entrada > 0) msg += `\n💵 Entrada: ${formatBRL(entrada)} | Saldo: ${formatBRL(saldo)}`;
@@ -803,7 +823,11 @@
 
       msg += `\n📌 *Condições:*\n`;
       msg += `• Validade: 10 dias corridos.\n`;
-      msg += `• Materiais extras/fora do escopo conforme nota ou lista acordada.\n`;
+      if (temMaterialIncluso) {
+        msg += `• Materiais incluídos conforme listado acima; demais itens fora do escopo à parte.\n`;
+      } else {
+        msg += `• Materiais extras/fora do escopo conforme nota ou lista acordada.\n`;
+      }
       msg += `• Execução técnica e garantia de mão de obra conforme combinado.\n\n`;
       msg += `✅ Responda *APROVADO* para agendarmos.`;
 
@@ -824,7 +848,20 @@
       const forma = document.getElementById('formaPagamento').value;
       const taxa = parseFloat(document.getElementById('taxaExtra').value) || 0;
 
-      let linhas = itensOrcamento.map(i => `
+      const servicos = itensOrcamento.filter(i => i.tipo !== 'material');
+      const materiais = itensOrcamento.filter(i => i.tipo === 'material');
+      const temMaterialIncluso = materiais.length > 0 || taxa > 0;
+
+      const linhasServicos = servicos.map(i => `
+        <tr>
+          <td>${escapeHtml(i.nome)}</td>
+          <td class="col-center">${i.qtd}</td>
+          <td class="col-right">${formatBRL(i.valorUnit)}</td>
+          <td class="col-right">${formatBRL(i.valorUnit * i.qtd)}</td>
+        </tr>
+      `).join('');
+
+      let linhasMateriais = materiais.map(i => `
         <tr>
           <td>${escapeHtml(i.nome)}</td>
           <td class="col-center">${i.qtd}</td>
@@ -834,8 +871,32 @@
       `).join('');
 
       if (taxa > 0) {
-        linhas += `<tr><td>Taxa de Materiais Extras / Deslocamento</td><td class="col-center">1</td><td class="col-right">${formatBRL(taxa)}</td><td class="col-right">${formatBRL(taxa)}</td></tr>`;
+        linhasMateriais += `<tr><td>Taxa de Materiais Extras / Deslocamento</td><td class="col-center">1</td><td class="col-right">${formatBRL(taxa)}</td><td class="col-right">${formatBRL(taxa)}</td></tr>`;
       }
+
+      const blocoServicos = `
+        <div class="pdf-section-title">Serviços</div>
+        <table class="pdf-table">
+          <thead>
+            <tr><th>Descrição</th><th class="col-center">Qtd</th><th class="col-right">Unit.</th><th class="col-right">Subtotal</th></tr>
+          </thead>
+          <tbody>${linhasServicos || '<tr><td colspan="4" class="col-center">Nenhum serviço adicionado</td></tr>'}</tbody>
+        </table>
+      `;
+
+      const blocoMateriais = temMaterialIncluso ? `
+        <div class="pdf-section-title">Materiais</div>
+        <table class="pdf-table">
+          <thead>
+            <tr><th>Descrição</th><th class="col-center">Qtd</th><th class="col-right">Unit.</th><th class="col-right">Subtotal</th></tr>
+          </thead>
+          <tbody>${linhasMateriais}</tbody>
+        </table>
+      ` : '';
+
+      const obsMaterial = temMaterialIncluso
+        ? '<li>Materiais incluídos conforme listado acima; demais itens fora do escopo seguem conforme nota ou lista acordada.</li>'
+        : '<li>Materiais específicos fora do escopo seguem conforme nota ou lista acordada.</li>';
 
       document.getElementById('printContent').innerHTML = `
         <div class="pdf-header">
@@ -850,12 +911,8 @@
           </div>
         </div>
         <div class="pdf-title">ORÇAMENTO DE SERVIÇOS</div>
-        <table class="pdf-table">
-          <thead>
-            <tr><th>Serviço</th><th class="col-center">Qtd</th><th class="col-right">Unit.</th><th class="col-right">Subtotal</th></tr>
-          </thead>
-          <tbody>${linhas || '<tr><td colspan="4" class="col-center">Nenhum item adicionado</td></tr>'}</tbody>
-        </table>
+        ${blocoServicos}
+        ${blocoMateriais}
         <div class="pdf-total">
           ${desconto > 0 ? `<div>Desconto: -${formatBRL(desconto)}</div>` : ''}
           <div>Total Estimado: ${formatBRL(total)}</div>
@@ -866,7 +923,7 @@
           <h4>Observações e Condições</h4>
           <ul>
             <li>Orçamento válido por 10 dias corridos.</li>
-            <li>Materiais específicos fora do escopo seguem conforme nota ou lista acordada.</li>
+            ${obsMaterial}
           </ul>
         </div>
         <div class="pdf-footer">ERTEC Soluções Elétricas • Elétrica, Climatização &amp; Segurança Eletrônica</div>
