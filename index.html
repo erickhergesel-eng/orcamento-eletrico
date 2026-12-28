@@ -543,15 +543,36 @@
       visitas: 'ertec_visitas_v1'
     };
 
+    function lerStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function salvarStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (_) {}
+    }
+
+    function removerStorage(key) {
+      try {
+        localStorage.removeItem(key);
+      } catch (_) {}
+    }
+
     // Orçamento sempre começa vazio ao atualizar ou reabrir a página
     let itensOrcamento = [];
-    let circuitosQDC = JSON.parse(localStorage.getItem(STORAGE_KEYS.circuitos) || '[]');
-    let visitasAgendadas = JSON.parse(localStorage.getItem(STORAGE_KEYS.visitas) || '[]');
+    let circuitosQDC = lerStorage(STORAGE_KEYS.circuitos, []);
+    let visitasAgendadas = lerStorage(STORAGE_KEYS.visitas, []);
     let tipoDesconto = 'RS';
     let opcoesOriginaisSelect = [];
 
     document.addEventListener('DOMContentLoaded', () => {
-      localStorage.removeItem(STORAGE_KEYS.itens);
+      removerStorage(STORAGE_KEYS.itens);
 
       const select = document.getElementById('servicoSelect');
       opcoesOriginaisSelect = Array.from(select.querySelectorAll('optgroup')).map(group => ({
@@ -606,7 +627,7 @@
     function verificarItemCustomizado() {
       const val = document.getElementById('servicoSelect').value;
       const box = document.getElementById('campoCustomBox');
-      box.style.display = (val.startsWith('CUSTOM_')) ? 'block' : 'none';
+      box.style.display = (val && val.startsWith('CUSTOM_')) ? 'block' : 'none';
     }
 
     function adicionarItem() {
@@ -615,7 +636,7 @@
       const qtd = Math.max(1, parseFloat(document.getElementById('servicoQtd').value) || 1);
 
       if (!val) {
-        alert('Selecione um serviço antes de adicionar.');
+        alert('Selecione um serviço na lista antes de adicionar.');
         return;
       }
 
@@ -626,12 +647,17 @@
         nome = document.getElementById('customNome').value.trim() || (val.startsWith('CUSTOM_OBRA') ? 'Mão de Obra Extra' : 'Material Extra');
         valorUnit = parseFloat(document.getElementById('customValor').value) || 0;
       } else {
-        const [desc, preco] = val.split('|');
-        nome = desc;
-        valorUnit = parseFloat(preco) || 0;
+        const partes = val.split('|');
+        nome = partes[0];
+        valorUnit = parseFloat(partes[1]) || 0;
       }
 
       itensOrcamento.push({ nome, valorUnit, qtd });
+      document.getElementById('servicoQtd').value = '1';
+      if (val.startsWith('CUSTOM_')) {
+        document.getElementById('customNome').value = '';
+        document.getElementById('customValor').value = '0.00';
+      }
       renderizarItens();
       calcularTotal();
     }
@@ -644,11 +670,11 @@
 
     function resetarCamposOrcamento() {
       itensOrcamento = [];
-      localStorage.removeItem(STORAGE_KEYS.itens);
+      removerStorage(STORAGE_KEYS.itens);
       document.getElementById('clienteNome').value = '';
       document.getElementById('clienteTel').value = '';
       document.getElementById('buscaServico').value = '';
-      document.getElementById('servicoSelect').value = '';
+      document.getElementById('servicoSelect').selectedIndex = 0;
       document.getElementById('campoCustomBox').style.display = 'none';
       document.getElementById('taxaExtra').value = '0';
       document.getElementById('descontoValor').value = '0';
@@ -760,13 +786,234 @@
 
       let msg = `⚡ *ERTEC SOLUÇÕES ELÉTRICAS*\n`;
       msg += `👤 Cliente: *${cliente}*\n`;
-      msg += `📄 Ref.: *${codOrc}* \vert{} 📅 ${dataBR}\n\n`;
+      msg += `📄 Ref.: *${codOrc}* | 📅 ${dataBR}\n\n`;
       msg += `🛠️ *Serviços:*\n`;
 
       itensOrcamento.forEach(i => {
         const icone = emojiPorServico(i.nome);
-        msg += `${icone}${i.qtd}x ${i.nome} — *${formatBRL(i.valorUnit * i.qtd)}*\n`;
+        msg += `${icone} ${i.qtd}x ${i.nome} — *${formatBRL(i.valorUnit * i.qtd)}*\n`;
       });
 
       const taxa = parseFloat(document.getElementById('taxaExtra').value) || 0;
-      if (taxa > 0) msg += `📦 Materiais
+      if (taxa > 0) msg += `📦 Materiais / Deslocamento — *${formatBRL(taxa)}*\n`;
+      if (desconto > 0) msg += `\n🏷️ Desconto: -${formatBRL(desconto)}`;
+      msg += `\n💰 *Total: ${formatBRL(total)}*`;
+      if (entrada > 0) msg += `\n💵 Entrada: ${formatBRL(entrada)} | Saldo: ${formatBRL(saldo)}`;
+      msg += `\n💳 Pagamento: ${forma}\n`;
+
+      msg += `\n📌 *Condições:*\n`;
+      msg += `• Validade: 10 dias corridos.\n`;
+      msg += `• Materiais extras/fora do escopo conforme nota ou lista acordada.\n`;
+      msg += `• Execução técnica e garantia de mão de obra conforme combinado.\n\n`;
+      msg += `✅ Responda *APROVADO* para agendarmos.`;
+
+      const url = tel
+        ? `https://wa.me/55${tel}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+
+    function imprimirPDF() {
+      const cliente = document.getElementById('clienteNome').value.trim() || 'Não informado';
+      const tel = document.getElementById('clienteTel').value.trim() || 'Não informado';
+      const subtotal = obterSubtotal();
+      const desconto = obterDesconto(subtotal);
+      const total = Math.max(0, subtotal - desconto);
+      const entrada = parseFloat(document.getElementById('entradaValor').value) || 0;
+      const saldo = Math.max(0, total - entrada);
+      const forma = document.getElementById('formaPagamento').value;
+      const taxa = parseFloat(document.getElementById('taxaExtra').value) || 0;
+
+      let linhas = itensOrcamento.map(i => `
+        <tr>
+          <td>${escapeHtml(i.nome)}</td>
+          <td class="col-center">${i.qtd}</td>
+          <td class="col-right">${formatBRL(i.valorUnit)}</td>
+          <td class="col-right">${formatBRL(i.valorUnit * i.qtd)}</td>
+        </tr>
+      `).join('');
+
+      if (taxa > 0) {
+        linhas += `<tr><td>Taxa de Materiais Extras / Deslocamento</td><td class="col-center">1</td><td class="col-right">${formatBRL(taxa)}</td><td class="col-right">${formatBRL(taxa)}</td></tr>`;
+      }
+
+      document.getElementById('printContent').innerHTML = `
+        <div class="pdf-header">
+          <div class="pdf-info">
+            <p><strong>Cliente:</strong> ${escapeHtml(cliente)}</p>
+            <p><strong>WhatsApp:</strong> ${escapeHtml(tel)}</p>
+            <p><strong>Data:</strong> ${new Date().toLocaleDateString('pt-BR')}</p>
+          </div>
+          <div class="pdf-brand">
+            <h2>ERTEC SOLUÇÕES ELÉTRICAS</h2>
+            <p>Erick Hergesel</p>
+          </div>
+        </div>
+        <div class="pdf-title">ORÇAMENTO DE SERVIÇOS</div>
+        <table class="pdf-table">
+          <thead>
+            <tr><th>Serviço</th><th class="col-center">Qtd</th><th class="col-right">Unit.</th><th class="col-right">Subtotal</th></tr>
+          </thead>
+          <tbody>${linhas || '<tr><td colspan="4" class="col-center">Nenhum item adicionado</td></tr>'}</tbody>
+        </table>
+        <div class="pdf-total">
+          ${desconto > 0 ? `<div>Desconto: -${formatBRL(desconto)}</div>` : ''}
+          <div>Total Estimado: ${formatBRL(total)}</div>
+          ${entrada > 0 ? `<div style="font-size:0.88rem; font-weight:600;">Entrada: ${formatBRL(entrada)} | Restante: ${formatBRL(saldo)}</div>` : ''}
+          <div style="font-size:0.85rem; font-weight:500;">Pagamento: ${escapeHtml(forma)}</div>
+        </div>
+        <div class="pdf-terms">
+          <h4>Observações e Condições</h4>
+          <ul>
+            <li>Orçamento válido por 10 dias corridos.</li>
+            <li>Materiais específicos fora do escopo seguem conforme nota ou lista acordada.</li>
+          </ul>
+        </div>
+        <div class="pdf-footer">ERTEC Soluções Elétricas • Elétrica, Climatização &amp; Segurança Eletrônica</div>
+      `;
+
+      document.body.classList.add('modo-impressao');
+      window.scrollTo(0, 0);
+    }
+
+    function adicionarCircuito() {
+      const num = document.getElementById('eqNum').value.trim() || `C${circuitosQDC.length + 1}`;
+      const poles = document.getElementById('eqPoles').value;
+      const [icon, color] = document.getElementById('eqIcon').value.split('|');
+      const amp = document.getElementById('eqAmp').value.trim() || '—';
+      const nome = document.getElementById('eqNome').value.trim() || 'Circuito';
+
+      circuitosQDC.push({ num, poles, icon, color, amp, nome });
+      salvarStorage(STORAGE_KEYS.circuitos, circuitosQDC);
+      document.getElementById('eqNum').value = '';
+      document.getElementById('eqNome').value = '';
+      renderizarCircuitos();
+    }
+
+    function removerCircuito(idx) {
+      circuitosQDC.splice(idx, 1);
+      salvarStorage(STORAGE_KEYS.circuitos, circuitosQDC);
+      renderizarCircuitos();
+    }
+
+    function renderizarCircuitos() {
+      const container = document.getElementById('containerEtiquetas');
+      container.innerHTML = '';
+      circuitosQDC.forEach((c, idx) => {
+        const div = document.createElement('div');
+        div.className = `tag-disjuntor ${c.poles}`;
+        div.style.borderTopColor = c.color;
+        div.innerHTML = `
+          <button type="button" class="tag-del" onclick="removerCircuito(${idx})">×</button>
+          <span class="tag-num">${escapeHtml(c.num)}</span>
+          <span class="tag-icon">${c.icon}</span>
+          <span class="tag-nome">${escapeHtml(c.nome)}</span>
+          <span class="tag-amp">${escapeHtml(c.amp)}</span>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function imprimirEtiquetasPDF() {
+      const tagsHtml = circuitosQDC.map(c => `
+        <div class="print-tag-item ${c.poles}" style="border-top-color:${c.color};">
+          <div style="font-size:0.65rem; font-weight:bold;">${escapeHtml(c.num)}</div>
+          <div style="font-size:0.9rem;">${c.icon}</div>
+          <div style="font-size:0.62rem; font-weight:bold; line-height:1.1;">${escapeHtml(c.nome)}</div>
+          <div style="font-size:0.58rem;">${escapeHtml(c.amp)}</div>
+        </div>
+      `).join('');
+
+      const rowsHtml = circuitosQDC.map(c => `
+        <tr><td>${escapeHtml(c.num)}</td><td>${c.icon} ${escapeHtml(c.nome)}</td><td>${c.poles.toUpperCase()}</td><td>${escapeHtml(c.amp)}</td></tr>
+      `).join('');
+
+      document.getElementById('printContent').innerHTML = `
+        <div class="pdf-title">ETIQUETAS E QUADRO DE CARGAS (QDC)</div>
+        <div class="print-tags-container">${tagsHtml || '<p>Nenhum circuito cadastrado.</p>'}</div>
+        <table class="pdf-table">
+          <thead><tr><th>Circuito</th><th>Descrição</th><th>Pólos</th><th>Corrente</th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+
+      document.body.classList.add('modo-impressao');
+      window.scrollTo(0, 0);
+    }
+
+    function adicionarVisita() {
+      const cliente = document.getElementById('visitaCliente').value.trim();
+      const data = document.getElementById('visitaData').value;
+      const hora = document.getElementById('visitaHora').value;
+      const obs = document.getElementById('visitaObs').value.trim();
+      if (!cliente) {
+        alert('Informe o cliente ou local da visita.');
+        return;
+      }
+      visitasAgendadas.push({ cliente, data, hora, obs });
+      salvarStorage(STORAGE_KEYS.visitas, visitasAgendadas);
+      document.getElementById('visitaCliente').value = '';
+      document.getElementById('visitaObs').value = '';
+      renderizarVisitas();
+    }
+
+    function removerVisita(idx) {
+      visitasAgendadas.splice(idx, 1);
+      salvarStorage(STORAGE_KEYS.visitas, visitasAgendadas);
+      renderizarVisitas();
+    }
+
+    function renderizarVisitas() {
+      const ul = document.getElementById('listaVisitas');
+      ul.innerHTML = '';
+      visitasAgendadas.forEach((v, idx) => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <div class="item-info">
+            <span class="item-title">${escapeHtml(v.cliente)}</span>
+            <span class="item-sub">${v.data || 'Sem data'} ${v.hora || ''} — ${escapeHtml(v.obs || '')}</span>
+          </div>
+          <button type="button" class="remove-btn" onclick="removerVisita(${idx})">×</button>
+        `;
+        ul.appendChild(li);
+      });
+    }
+
+    function calcularBTU() {
+      const area = Math.max(1, parseFloat(document.getElementById('arArea').value) || 0);
+      const pessoas = Math.max(1, parseFloat(document.getElementById('arPessoas').value) || 0);
+      const fatorSol = parseFloat(document.getElementById('arSol').value) || 600;
+      const btu = (area * fatorSol) + Math.max(0, pessoas - 1) * 600;
+
+      document.getElementById('arResultadoBTU').textContent = `${btu.toLocaleString('pt-BR')} BTU/h`;
+      if (btu <= 12500) {
+        document.getElementById('arModelo').textContent = '9.000 a 12.000 BTU';
+        document.getElementById('arDisjuntor').textContent = 'Cabo 2,5 mm² / Bipolar 16A–20A';
+      } else if (btu <= 19000) {
+        document.getElementById('arModelo').textContent = '18.000 BTU';
+        document.getElementById('arDisjuntor').textContent = 'Cabo 2,5 mm² / Bipolar 20A';
+      } else if (btu <= 26000) {
+        document.getElementById('arModelo').textContent = '24.000 BTU';
+        document.getElementById('arDisjuntor').textContent = 'Cabo 4,0 mm² / Bipolar 25A–32A';
+      } else {
+        document.getElementById('arModelo').textContent = '30.000 BTU ou superior';
+        document.getElementById('arDisjuntor').textContent = 'Cabo 4,0 mm²+ / Verificar projeto';
+      }
+    }
+
+    function fecharImpressao() {
+      document.body.classList.remove('modo-impressao');
+    }
+
+    function formatBRL(v) {
+      return (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+  </script>
+</body>
+</html>
